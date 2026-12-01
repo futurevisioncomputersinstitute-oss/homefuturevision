@@ -66,7 +66,6 @@
         ['Advanced Graphic Designing with Gen AI', 'graphic-designing/'],
         ['Digital Marketing with Strategies & Business Automation', 'digital-marketing-seo/'],
         ['Advanced Certificate in Digital Design & Marketing with Gen AI', '#'],
-        ['Advanced Certificate in Digital Design & Advertisement with Gen AI', '#'],
       ]
     },
     {
@@ -87,7 +86,6 @@
         ['Advanced Certificate in Python & Agentic AI', 'pythonagentic-ai/'],
         ['Digital Marketing with Strategies & Business Automation', 'digital-marketing-seo/'],
         ['Advanced Certificate in Digital Design & Marketing with Gen AI', '#'],
-        ['Advanced Certificate in Digital Design & Advertisement with Gen AI', '#'],
       ]
     },
   ];
