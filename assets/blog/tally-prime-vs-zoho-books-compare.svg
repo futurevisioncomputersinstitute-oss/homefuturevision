@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Tally Prime and Zoho Books compared side by side</title>
+  <desc>Tally Prime runs locally on a Windows desktop for fast keyboard billing, offline reliability and deep inventory. Zoho Books runs in the cloud browser for anywhere access, bank feeds and online GST filing.</desc>
+
+  <!-- Tally Prime panel -->
+  <rect x="16" y="16" width="286" height="292" rx="20" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="36" y="34" width="146" height="34" rx="17" fill="#163d6d"/>
+  <text x="109" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="0.6">TALLY PRIME</text>
+
+  <rect x="36" y="84" width="246" height="156" rx="12" fill="#ffffff" stroke="#dde6f2"/>
+  <rect x="52" y="98" width="214" height="28" rx="6" fill="#e8f0fa"/>
+  <text x="64" y="117" font-size="13" font-weight="700" fill="#2a5fa0" font-family="Consolas, 'Courier New', monospace">F8: Sales Voucher</text>
+  <g font-size="13" fill="#44546b">
+    <text x="54" y="150">Mode:</text><text x="128" y="150" font-weight="700" fill="#0f2747">Offline Windows PC</text>
+    <text x="54" y="176">Input:</text><text x="128" y="176" font-weight="700" fill="#0f2747">Keyboard shortcuts</text>
+    <text x="54" y="202">Stock:</text><text x="128" y="202" font-weight="700" fill="#0f2747">Godowns &amp; batches</text>
+    <text x="54" y="228">Audit:</text><text x="128" y="228" font-weight="700" fill="#128263">Edit Log built in</text>
+  </g>
+  <text x="159" y="284" text-anchor="middle" font-size="24" font-weight="800" fill="#0f2747">Desktop speed</text>
+
+  <!-- VS badge -->
+  <circle cx="320" cy="162" r="21" fill="#f2b01e"/>
+  <text x="320" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2747">VS</text>
+
+  <!-- Zoho Books panel -->
+  <rect x="338" y="16" width="286" height="292" rx="20" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="358" y="34" width="146" height="34" rx="17" fill="#128263"/>
+  <text x="431" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="0.6">ZOHO BOOKS</text>
+
+  <rect x="358" y="84" width="246" height="156" rx="12" fill="#ffffff" stroke="#dde6f2"/>
+  <rect x="374" y="98" width="214" height="28" rx="6" fill="#e3f4ec"/>
+  <text x="386" y="117" font-size="13" font-weight="700" fill="#128263" font-family="Consolas, 'Courier New', monospace">Cloud · GSTR-2B Sync</text>
+  <g font-size="13" fill="#44546b">
+    <text x="376" y="150">Mode:</text><text x="444" y="150" font-weight="700" fill="#0f2747">Browser &amp; mobile</text>
+    <text x="376" y="176">Banks:</text><text x="444" y="176" font-weight="700" fill="#0f2747">Auto bank feeds</text>
+    <text x="376" y="202">GST:</text><text x="444" y="202" font-weight="700" fill="#0f2747">Direct portal filing</text>
+    <text x="376" y="228">Team:</text><text x="444" y="228" font-weight="700" fill="#2a5fa0">Multi-city access</text>
+  </g>
+  <text x="481" y="284" text-anchor="middle" font-size="24" font-weight="800" fill="#0f2747">Cloud access</text>
+
+  <!-- Bottom captions -->
+  <text x="159" y="340" text-anchor="middle" font-size="16" fill="#44546b">Traders · wholesale · godowns</text>
+  <text x="481" y="340" text-anchor="middle" font-size="16" fill="#44546b">Agencies · startups · remote teams</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Choosing between Tally Prime and Zoho Books by business need</title>
+  <desc>Decision path starting from your daily accounting priority: high-volume offline billing and stock leads to Tally Prime; remote cloud access and automated GST reconciliation leads to Zoho Books; learning both prepares accountants for any office.</desc>
+
+  <!-- Start node -->
+  <rect x="20" y="106" width="164" height="84" rx="16" fill="#0f2747"/>
+  <text x="102" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Your daily</text>
+  <text x="102" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#f2b01e">priority</text>
+
+  <!-- Branches -->
+  <path d="M184 134 C228 134, 224 72, 268 72" fill="none" stroke="#2a5fa0" stroke-width="3"/>
+  <path d="M184 162 C228 162, 224 224, 268 224" fill="none" stroke="#128263" stroke-width="3"/>
+
+  <!-- Top branch: Tally -->
+  <rect x="268" y="26" width="352" height="92" rx="16" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="1.5"/>
+  <rect x="284" y="42" width="128" height="26" rx="13" fill="#2a5fa0"/>
+  <text x="348" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">TALLY PRIME</text>
+  <text x="284" y="88" font-size="14" font-weight="700" fill="#0f2747">Offline counter + deep inventory</text>
+  <text x="284" y="106" font-size="13" fill="#44546b">Best for retail, wholesale and CA files</text>
+
+  <!-- Bottom branch: Zoho -->
+  <rect x="268" y="178" width="352" height="92" rx="16" fill="#e3f4ec" stroke="#128263" stroke-width="1.5"/>
+  <rect x="284" y="194" width="128" height="26" rx="13" fill="#128263"/>
+  <text x="348" y="212" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ZOHO BOOKS</text>
+  <text x="284" y="240" font-size="14" font-weight="700" fill="#0f2747">Anywhere access + bank feeds</text>
+  <text x="284" y="258" font-size="13" fill="#44546b">Best for remote teams, services and SaaS</text>
+
+  <!-- Bottom bar -->
+  <rect x="20" y="284" width="600" height="28" rx="8" fill="#fdf3d4"/>
+  <text x="320" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2747">Tip for students: learn Tally Prime first, then add Zoho Books for cloud roles</text>
+</svg>

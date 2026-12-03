@@ -71,7 +71,8 @@ DEFAULT_BIO = (
     "Vesu and Pal centres. This guide reflects the questions students ask us before they enrol."
 )
 
-ANALYTICS = """<script type="text/javascript">
+ANALYTICS = """<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"X5iPv1UCtttKDRA5G33rBg",debug:true});(function(w){var f=w.fetch;if(!f||w.__oaiqLead)return;w.__oaiqLead=1;w.fetch=function(u){try{var s=typeof u==='string'?u:(u&&u.url);if(s&&s.indexOf('script.google.com/macros')>-1&&w.oaiq)w.oaiq('measure','lead_created',{type:'customer_action'})}catch(e){}return f.apply(this,arguments)}})(window);</script>
+<script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
