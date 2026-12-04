@@ -43,6 +43,7 @@
         ['Python Foundations Program', 'python-foundation/'],
         ['Professional Python Developer', 'professionalpythondeveloper/'],
         ['Advanced Certificate in Python & Agentic AI', 'pythonagentic-ai/'],
+        ['Frontend Development, MERN & AI UI/UX', 'frontend-development/'],
         ['C Programming Course', 'c-programming/'],
         ['C++ Programming Course', 'cpp-programming/'],
       ]
@@ -54,6 +55,7 @@
         ['Advanced Excel & Power BI', 'excel-powerbi/'],
         ['Business Analytics Course', 'business-analytics/'],
         ['Advanced Data Analytics', 'data-analytics/'],
+        ['Financial Modelling & Analytics', 'financial-modelling-analytics/'],
         ['Advanced Certificate in Data Science & Agentic AI', 'data-science/'],
         ['Advanced Computer Accounting with GST & Zoho Books', 'advanced-computer-accounting/'],
         ['Professional Business Finance & Accounting', 'business-finance-accounting/'],

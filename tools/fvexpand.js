@@ -69,6 +69,8 @@ const PAGES = {
   'business-finance-accounting': page(KEYED, KEYED),
   'pythonagentic-ai': page(KEYED, KEYED),
   'data-science': page(KEYED, DETAIL),
+  'frontend-development': page(KEYED, KEYED),
+  'financial-modelling-analytics': page(KEYED, KEYED),
 
   'python-foundation': page(BASE, BASE),
   'advanced-excel': page(BASE, BASE),
