@@ -225,7 +225,7 @@ def load_courses():
     """Read the course list straight out of the home page script, keyed by page slug."""
     src = (ROOT / "index.html").read_text(encoding="utf-8")
     out = {}
-    for line in src.splitlines():
+    for line in src.replace("\\n", "\n").splitlines():
         if "imgId:" not in line or "link:'" not in line:
             continue
         f = {k: v.replace("\\'", "'") for k, v in re.findall(r"(\w+):'((?:[^'\\]|\\.)*)'", line)}
