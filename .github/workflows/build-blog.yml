@@ -1,0 +1,41 @@
+name: Build The Feed Blog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'blog-src/**'
+      - 'tools/build-blog.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.PAGES_PUSH_PAT || github.token }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build static blog feed
+        run: python3 tools/build-blog.py
+
+      - name: Commit and push built blog pages
+        run: |
+          git config user.name "Future Vision Bot"
+          git config user.email "bot@futurevisioncomputers.com"
+          git add blog/ sitemap.xml llms.txt assets/fv-site-chrome.css
+          if git diff --cached --quiet; then
+            echo "No blog output changes to commit."
+            exit 0
+          fi
+          git commit -m "Build The Feed static pages [skip ci]"
+          git push
