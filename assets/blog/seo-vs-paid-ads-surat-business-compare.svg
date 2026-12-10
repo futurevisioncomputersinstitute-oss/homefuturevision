@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>SEO and Paid Ads compared side by side for a small business</title>
+  <desc>SEO builds organic website and Google Business Profile visibility over months with compounding enquiries. Paid ads on Google and Meta deliver traffic and leads within days while an active budget runs.</desc>
+
+  <!-- SEO panel -->
+  <rect x="16" y="16" width="286" height="292" rx="20" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="36" y="34" width="146" height="34" rx="17" fill="#128263"/>
+  <text x="109" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="0.6">SEO &amp; MAPS</text>
+
+  <rect x="36" y="84" width="246" height="156" rx="12" fill="#ffffff" stroke="#dde6f2"/>
+  <rect x="52" y="98" width="214" height="28" rx="6" fill="#e3f4ec"/>
+  <text x="64" y="117" font-size="13" font-weight="700" fill="#128263" font-family="Consolas, 'Courier New', monospace">Organic Search · GBP</text>
+  <g font-size="13" fill="#44546b">
+    <text x="54" y="150">Speed:</text><text x="128" y="150" font-weight="700" fill="#0f2747">Builds over months</text>
+    <text x="54" y="176">Clicks:</text><text x="128" y="176" font-weight="700" fill="#0f2747">No per-click fee</text>
+    <text x="54" y="202">Assets:</text><text x="128" y="202" font-weight="700" fill="#0f2747">Pages &amp; Maps profile</text>
+    <text x="54" y="228">Lifespan:</text><text x="128" y="228" font-weight="700" fill="#128263">Compounds steadily</text>
+  </g>
+  <text x="159" y="284" text-anchor="middle" font-size="24" font-weight="800" fill="#0f2747">Long-term trust</text>
+
+  <!-- VS badge -->
+  <circle cx="320" cy="162" r="21" fill="#f2b01e"/>
+  <text x="320" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#0f2747">VS</text>
+
+  <!-- Paid Ads panel -->
+  <rect x="338" y="16" width="286" height="292" rx="20" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="358" y="34" width="146" height="34" rx="17" fill="#163d6d"/>
+  <text x="431" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="0.6">PAID ADS</text>
+
+  <rect x="358" y="84" width="246" height="156" rx="12" fill="#ffffff" stroke="#dde6f2"/>
+  <rect x="374" y="98" width="214" height="28" rx="6" fill="#e8f0fa"/>
+  <text x="386" y="117" font-size="13" font-weight="700" fill="#2a5fa0" font-family="Consolas, 'Courier New', monospace">Google Ads · Meta Ads</text>
+  <g font-size="13" fill="#44546b">
+    <text x="376" y="150">Speed:</text><text x="444" y="150" font-weight="700" fill="#0f2747">Leads within days</text>
+    <text x="376" y="176">Clicks:</text><text x="444" y="176" font-weight="700" fill="#0f2747">Auction &amp; budget</text>
+    <text x="376" y="202">Control:</text><text x="444" y="202" font-weight="700" fill="#0f2747">Area, age &amp; intent</text>
+    <text x="376" y="228">Pause:</text><text x="444" y="228" font-weight="700" fill="#2a5fa0">Traffic stops at once</text>
+  </g>
+  <text x="481" y="284" text-anchor="middle" font-size="24" font-weight="800" fill="#0f2747">Immediate reach</text>
+
+  <!-- Bottom captions -->
+  <text x="159" y="340" text-anchor="middle" font-size="16" fill="#44546b">Clinics · coaching · local services</text>
+  <text x="481" y="340" text-anchor="middle" font-size="16" fill="#44546b">Launches · seasonal offers · testing</text>
+</svg>
