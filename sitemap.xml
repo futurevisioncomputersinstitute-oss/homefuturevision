@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -206,7 +206,7 @@
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/category/python-ai/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -227,6 +227,12 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://futurevisioncomputers.com/blog/advanced-python-and-agentic-ai-developer-a-practical-buying-guide/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/seo-vs-paid-ads-surat-business/</loc>
