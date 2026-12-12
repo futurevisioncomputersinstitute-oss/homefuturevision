@@ -194,13 +194,13 @@
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/category/data-analytics/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -227,6 +227,12 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://futurevisioncomputers.com/blog/sql-for-beginners-why-analysts-learn-it/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/advanced-python-and-agentic-ai-developer-a-practical-buying-guide/</loc>

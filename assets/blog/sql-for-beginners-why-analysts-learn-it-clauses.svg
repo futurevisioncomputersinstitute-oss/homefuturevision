@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>The six SQL clauses beginners learn first</title>
+  <desc>Six cards showing the six core SQL clauses used in daily reporting: SELECT picks columns, FROM chooses the table, WHERE filters rows, JOIN links another table, GROUP BY rolls up totals, and ORDER BY sorts the output.</desc>
+
+  <!-- Card 1: SELECT -->
+  <rect x="16" y="18" width="192" height="142" rx="16" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="32" y="34" width="96" height="28" rx="8" fill="#e3f4ec" stroke="#128263" stroke-width="2"/>
+  <text x="80" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#128263">SELECT</text>
+  <text x="32" y="88" font-size="17" font-weight="800" fill="#0f2747">Pick columns</text>
+  <text x="32" y="114" font-size="14" fill="#44546b">Choose city, date,</text>
+  <text x="32" y="135" font-size="14" fill="#44546b">or SUM(amount)</text>
+
+  <!-- Card 2: FROM -->
+  <rect x="224" y="18" width="192" height="142" rx="16" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="240" y="34" width="82" height="28" rx="8" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="2"/>
+  <text x="281" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#2a5fa0">FROM</text>
+  <text x="240" y="88" font-size="17" font-weight="800" fill="#0f2747">Choose table</text>
+  <text x="240" y="114" font-size="14" fill="#44546b">Point the query at</text>
+  <text x="240" y="135" font-size="14" fill="#44546b">orders or sales</text>
+
+  <!-- Card 3: WHERE -->
+  <rect x="432" y="18" width="192" height="142" rx="16" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="448" y="34" width="92" height="28" rx="8" fill="#fdf3d4" stroke="#c98f00" stroke-width="2"/>
+  <text x="494" y="53" text-anchor="middle" font-size="14" font-weight="800" fill="#8b6200">WHERE</text>
+  <text x="448" y="88" font-size="17" font-weight="800" fill="#0f2747">Filter rows</text>
+  <text x="448" y="114" font-size="14" fill="#44546b">Keep only Surat</text>
+  <text x="448" y="135" font-size="14" fill="#44546b">orders from 2026</text>
+
+  <!-- Card 4: JOIN -->
+  <rect x="16" y="178" width="192" height="142" rx="16" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="32" y="194" width="76" height="28" rx="8" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="2"/>
+  <text x="70" y="213" text-anchor="middle" font-size="14" font-weight="800" fill="#2a5fa0">JOIN</text>
+  <text x="32" y="248" font-size="17" font-weight="800" fill="#0f2747">Combine tables</text>
+  <text x="32" y="274" font-size="14" fill="#44546b">Match orders with</text>
+  <text x="32" y="295" font-size="14" fill="#44546b">customer names</text>
+
+  <!-- Card 5: GROUP BY -->
+  <rect x="224" y="178" width="192" height="142" rx="16" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="240" y="194" width="114" height="28" rx="8" fill="#e3f4ec" stroke="#128263" stroke-width="2"/>
+  <text x="297" y="213" text-anchor="middle" font-size="14" font-weight="800" fill="#128263">GROUP BY</text>
+  <text x="240" y="248" font-size="17" font-weight="800" fill="#0f2747">Roll up totals</text>
+  <text x="240" y="274" font-size="14" fill="#44546b">Sum revenue by</text>
+  <text x="240" y="295" font-size="14" fill="#44546b">branch or month</text>
+
+  <!-- Card 6: ORDER BY -->
+  <rect x="432" y="178" width="192" height="142" rx="16" fill="#f4f8fd" stroke="#dde6f2"/>
+  <rect x="448" y="194" width="114" height="28" rx="8" fill="#fdf3d4" stroke="#c98f00" stroke-width="2"/>
+  <text x="505" y="213" text-anchor="middle" font-size="14" font-weight="800" fill="#8b6200">ORDER BY</text>
+  <text x="448" y="248" font-size="17" font-weight="800" fill="#0f2747">Sort results</text>
+  <text x="448" y="274" font-size="14" fill="#44546b">Rank top products</text>
+  <text x="448" y="295" font-size="14" fill="#44546b">highest to lowest</text>
+</svg>
