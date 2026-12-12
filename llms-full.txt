@@ -1,0 +1,312 @@
+# Future Vision Computer Institute
+
+> Computer training institute in Surat, Gujarat, India, teaching Python, data science, data analytics, agentic AI, accounting, graphic design and digital marketing. Established 2006. Courses run in-centre in Surat and as live online sessions, in 1-on-1 and small group formats, with study material included.
+
+Contact: +91 98257 71678 · futurevisioncomputersinstitute@gmail.com
+Location: 115, Raj Victoria Complex, New Pal Lake Rd, near Galaxy Circle, Pal Gam, Surat, Gujarat, India
+Branches: Pal, Vesu, Citylight
+
+## Courses
+
+- [Python Foundations Program](https://futurevisioncomputers.com/python-foundation/): Python from zero — syntax, logic, data structures and real problem solving, for people who have never coded. 1.5 months, beginner. From ₹7,000.
+- [Professional Python Developer](https://futurevisioncomputers.com/professionalpythondeveloper/): Python, OOP, advanced SQL, Flask and AI tools for building real backend applications. 4 months, beginner to job-ready. From ₹26,500.
+- [Advanced Certificate in Python & Agentic AI](https://futurevisioncomputers.com/pythonagentic-ai/): Python through machine learning, generative AI and autonomous agentic AI systems, using LangChain, AutoGen, CrewAI and Claude. 11 months, advanced, ends in placement support. ₹77,000.
+- [Frontend Development, MERN & AI UI/UX](https://futurevisioncomputers.com/frontend-development/): HTML5, CSS3, JavaScript (ES6+), React.js, Node.js, Express, MongoDB, Figma UI/UX design systems and AI design-to-code workflows. 4 months (16 weeks), beginner to job-ready. ₹28,000 (regular ₹35,000).
+- [C Programming Course](https://futurevisioncomputers.com/c-programming/): C as the foundation language for logic building and system programming. 1 month, beginner. From ₹7,000.
+- [C++ Programming Course](https://futurevisioncomputers.com/cpp-programming/): Object-oriented programming in C++ for strong fundamentals and DSA readiness. 1 month, intermediate. From ₹7,000.
+- [Advanced Excel](https://futurevisioncomputers.com/advanced-excel/): Formulas, PivotTables, data cleaning, MIS dashboards and AI-powered spreadsheet analysis. 6 weeks (45+ hours), beginner. From ₹7,200.
+- [Advanced Excel & Power BI](https://futurevisioncomputers.com/excel-powerbi/): Advanced Excel combined with Power BI for formulas, Power Query, DAX, reporting and dashboards. 6 weeks per track (12 weeks combined, 45+ hours per track), beginner. From ₹7,200 (Excel only) / ₹14,400 (combined).
+- [Power BI](https://futurevisioncomputers.com/power-bi/): Business reporting and dashboard building in Power BI. 4 weeks. From ₹7,000.
+- [Business Analytics Course](https://futurevisioncomputers.com/business-analytics/): Turning business data into decisions with Advanced Excel, SQL & MySQL, Power BI (DAX), AI analytics workflows and EDA capstones. 3 months (90+ hours), beginner to job-ready. From ₹25,600.
+- [Advanced Data Analytics](https://futurevisioncomputers.com/data-analytics/): Deep-dive analytics with Excel, SQL, Power BI, Python, statistics and agentic AI on real datasets, aimed at Data Analyst roles. 6 months, advanced, ends in placement support. From ₹52,000.
+- [Financial Modelling & Analytics](https://futurevisioncomputers.com/financial-modelling-analytics/): Financial modelling (Present Value, Bond & Stock valuation, DDM, FCF, NPV/IRR, Black-Scholes), Advanced Excel, SQL, Power BI, Python (NumPy, Pandas, Matplotlib, Seaborn), Statistics & AI-driven finance analysis. 6 months (24 weeks), beginner to job-ready. ₹52,000.
+- [Advanced Certificate in Data Science & Agentic AI](https://futurevisioncomputers.com/data-science/): Statistics, machine learning, deep learning, NLP and agentic AI, with Python and TensorFlow. 11 months, advanced, ends in placement support. ₹77,000.
+- [Advanced Computer Accounting with GST & Zoho Books](https://futurevisioncomputers.com/advanced-computer-accounting/): Computerised accounting with GST and cloud bookkeeping in Zoho Books. 3 months, beginner to job-ready. From ₹6,000.
+- [Professional Business Finance & Accounting](https://futurevisioncomputers.com/business-finance-accounting/): Practical business finance, accounting principles and financial reporting. 4 months, beginner to job-ready. ₹28,000.
+- [Tally Prime with GST](https://futurevisioncomputers.com/tally-prime-gst/): Accounting, billing, inventory, payroll, TDS and GST reporting in Tally Prime. 4 weeks. ₹6,000.
+- [Advanced Graphic Designing with Gen AI](https://futurevisioncomputers.com/graphic-designing/): Adobe, Canva, Figma and Claude AI for designing faster and building a career-ready portfolio. 4-9 months, beginner to advanced, ends in placement support. From ₹21,600.
+- [Digital Marketing with Strategies & Business Automation](https://futurevisioncomputers.com/digital-marketing-seo/): Full-funnel digital marketing, growth strategy and business automation, covering SEO, paid ads and automation tooling. 4 months, advanced, ends in placement support. ₹28,000.
+- [Computer Basics & Gen AI Foundation](https://futurevisioncomputers.com/computer-basics-genai/): Computer fundamentals plus a hands-on introduction to generative AI tools. 1.5 months, beginner. ₹6,000.
+- [Professional Office & Generative AI Essentials](https://futurevisioncomputers.com/professional-office-genai/): MS Office and everyday generative AI tools for the modern workplace. 2 months, beginner. ₹7,200.
+
+## Courses without a page of their own
+
+These run at the institute but have no dedicated page yet, so ask directly for fees and batch dates.
+
+- Advanced Certificate in Digital Design & Marketing with Gen AI: design, content and digital marketing supercharged with generative AI. 9 months, advanced, ends in placement support.
+- Advanced Certificate in Digital Design & Advertisement with Gen AI: Photoshop, Illustrator, motion, CGI ads and AI-powered advertising campaigns. 9 months, advanced, ends in placement support.
+
+## Guides & Specialised Pages
+
+- [AI Course in Surat: Which One Do You Need?](https://futurevisioncomputers.com/ai-course-surat/): Three AI courses in Surat, from a 6-week beginner course at Rs 6,000 to an 11-month Agentic AI certificate at Rs 77,000. Honest guide to which one fits you.
+- [Web Development Course in Surat with Python](https://futurevisioncomputers.com/web-development-course-surat/): Web development course in Surat built on Python, Flask, Django, SQL and deployment. Four months, backend focused. What we teach and what we do not.
+- [Graphic Design Courses: Types & Syllabus](https://futurevisioncomputers.com/graphic-design-courses/): A plain guide to graphic design courses: the types, what a syllabus covers, which software to learn first, how long it takes and what it costs.
+- [Graphic Design Course Fees in Surat](https://futurevisioncomputers.com/guides/graphic-design-course-fees-surat/): What a graphic design course costs in Surat, what the price should include, and the five things that make a cheap course expensive. Real numbers.
+- [Adobe Illustrator Course in Surat](https://futurevisioncomputers.com/adobe-illustrator-course-surat/): Learn Adobe Illustrator in Surat: pen tool, shapes and paths, colour, brushes and typography. Taught hands-on inside our graphic design course.
+- [Adobe Photoshop Course in Surat](https://futurevisioncomputers.com/adobe-photoshop-course-surat/): Learn Adobe Photoshop in Surat: image editing, masking, layers, compositing and retouching. Taught hands-on inside our graphic design course.
+- [Canva Course in Surat: What It Can Do](https://futurevisioncomputers.com/canva-course-surat/): An honest guide to Canva: what it does well, where it stops, whether it can replace Photoshop and Illustrator, and how we teach it in Surat.
+- [Video Editing Course in Surat](https://futurevisioncomputers.com/video-editing-course-surat/): Video editing training in Surat: Premiere Pro, After Effects, reels, UGC ad creatives and showreel work at our Citylight, Vesu and Pal centres.
+- [CorelDRAW vs Illustrator: Which to Learn?](https://futurevisioncomputers.com/coreldraw-vs-illustrator/): CorelDRAW and Adobe Illustrator compared: what each does better, which is used in Indian print and signage, cost, and which to learn in 2026.
+
+## Blog
+
+- [Blog home](https://futurevisioncomputers.com/blog/): Plain-English guides from the trainers at the institute.
+- [Data & Analytics articles](https://futurevisioncomputers.com/blog/category/data-analytics/): Excel, Power BI, SQL and data analytics explained plainly, from the trainers who teach these courses in Surat.
+- [Python & AI articles](https://futurevisioncomputers.com/blog/category/python-ai/): Python, data science, generative AI and agentic AI explained plainly: what to learn, in what order, and which career path it leads to.
+- [Accounting & Tally articles](https://futurevisioncomputers.com/blog/category/accounting-tally/): Tally Prime, GST, Zoho Books and computerised accounting, with practical answers for students and business owners.
+- [Digital Marketing articles](https://futurevisioncomputers.com/blog/category/digital-marketing/): SEO, Google Business Profile, paid ads and marketing automation: practical guides on what works for small businesses in Surat and India.
+- [Computer Basics & Office articles](https://futurevisioncomputers.com/blog/category/computer-basics/): MS Office, everyday AI tools and computer fundamentals for school students, job seekers and working professionals.
+- [SQL for beginners: why analysts learn it](https://futurevisioncomputers.com/blog/sql-for-beginners-why-analysts-learn-it/): Why do data analysts learn SQL? See how SQL differs from Excel, the 6 queries beginners use daily, where SQL falls short, and where to start.
+- [Advanced Python & Agentic AI: a practical buying guide](https://futurevisioncomputers.com/blog/advanced-python-and-agentic-ai-developer-a-practical-buying-guide/): How to evaluate an Advanced Python and Agentic AI course: core Python skills, APIs, agent workflows, red flags to check, and track options.
+- [SEO vs paid ads: what works for a small Surat business?](https://futurevisioncomputers.com/blog/seo-vs-paid-ads-surat-business/): SEO or paid ads for a small business in Surat? Compare lead speed, monthly cost, Google Business Profile, and when to combine both.
+- [Which computer course after 10th or 12th?](https://futurevisioncomputers.com/blog/computer-course-after-10th-or-12th/): Not sure which computer course to join after 10th or 12th? Compare Office, AI, coding, accounting and design courses by stream and duration.
+- [Tally Prime vs Zoho Books: which should a small business use?](https://futurevisioncomputers.com/blog/tally-prime-vs-zoho-books/): Tally Prime or Zoho Books for a small Indian business? Compare GST filing, offline speed, cloud access, pricing and which one to learn first.
+- [Why learn Python in 2027? What you can build with it](https://futurevisioncomputers.com/blog/why-learn-python-in-2027/): Python is still the first language to learn for AI, data and automation. What you can build in 2027, where it falls short, and how a beginner should start.
+- [Excel vs Power BI: which should you learn first?](https://futurevisioncomputers.com/blog/excel-vs-power-bi/): Excel or Power BI first? A plain answer, a side-by-side comparison, when each one is the right tool, and a learning order that works for beginners.
+
+## About
+
+- [About the institute](https://futurevisioncomputers.com/about-future-vision-computer-institute/): History since 2006, trainers and branches.
+- [Services](https://futurevisioncomputers.com/services/): Website, e-commerce and digital services for businesses.
+
+## Links
+
+- Website: https://futurevisioncomputers.com/
+- LinkedIn: https://www.linkedin.com/company/future-vision-computer-institute-surat/
+- YouTube: https://www.youtube.com/@futurevisioncomputers
+- Facebook: https://www.facebook.com/futurevisioncomputer/
+- JustDial: https://www.justdial.com/Surat/Future-Vision-Computers-Computer-Institute-In-Pal-Adajan-Near-Galaxy-Circle-Pal-Gam/0261PX261-X261-230328191130-R8G3_BZDET
+- IndiaMART: https://www.indiamart.com/future-vision-computer/
+- Google Maps (Citylight): https://maps.app.goo.gl/eZDNj58ckv5X4ih2A
+- Google Maps (Vesu): https://maps.app.goo.gl/8fu4cfnf5Jmtd1Fm9
+- Google Maps (Pal): https://maps.app.goo.gl/PCegHELtUa6yoZef7
+
+## Notes
+
+Fees above are the current advertised price in Indian rupees and are the figure a student pays; several courses price per delivery mode, so the lowest plan is quoted as "From". Durations are the advertised course length. Confirm current fees and batch dates with the institute directly.
+
+Advanced Graphic Designing with Gen AI is the single graphic design course, covering design foundations through advanced and AI-assisted design. It is linked from the site's course menu under Designing & Marketing.
+
+---
+
+## Detailed Course Syllabi (Extracted from Course Pages)
+
+### Branches & Timings
+- **Citylight:** G-40, Navmangalam Complex, Opp. Agrasen Bhavan, Citylight, Surat 395007 (Mon–Sat, 10:00–19:00)
+- **Vesu:** G-48-B, J9 High Street, Canal Road, Vesu, Surat 395007 (Mon–Sat, 10:00–19:00)
+- **Pal:** 115, Raj Victoria Complex, New Pal Lake Rd, near Galaxy Circle, Pal Gam, Surat 395009 (Mon–Sat, 10:00–19:00)
+
+### Python Foundations Program (https://futurevisioncomputers.com/python-foundation/)
+- **Module 01: Getting Started with Python** — Install Python, set up your editor and understand how Python code runs.
+- **Module 02: Types & Values** — Work with Python's core data types and convert between them.
+- **Module 03: Conditionals & Loops** — Make decisions and repeat actions — the heart of programming logic.
+- **Module 04: Operators** — Use every operator Python offers and understand precedence.
+- **Module 05: Functions** — Write reusable, well-structured code with functions.
+- **Module 06: Strings & File I/O** — Manipulate text and read/write real files.
+- **Module 07: Modules, Built-ins & Exceptions** — Use Python's standard library and handle errors gracefully.
+- **Module 08: AI-Assisted Coding & First AI Apps** — Use AI responsibly to learn faster, debug code, and build your first AI-powered Python script.
+
+### Professional Python Developer (https://futurevisioncomputers.com/professionalpythondeveloper/)
+- **Module 01: Python Foundations** — Syntax, data types, control flow, functions, files & libraries — a rock-solid base.
+- **Module 02: OOP, RegEx & Databases** — Structured apps with OOP, automated validation with RegEx, data with SQLite.
+- **Module 03: Advanced SQL** — Solve real business problems with advanced SQL on industry datasets.
+- **Module 04: Firebase Cloud Development** — Build and deploy realtime, cloud-backed applications using Firebase.
+- **Module 05: Streamlit App Development** — Build interactive data & AI web apps fast — without heavy frontend code.
+- **Module 06: Flask Web Development** — Production-ready web apps with routing, auth, REST APIs & databases.
+- **Module 07: FastAPI & Modern API Engineering** — Build high-performance, async Python backends with type safety, Pydantic validation & auto-generated API docs.
+- **Module 08: AI Systems, Agents & Tool Integration** — Combine AI-assisted engineering (Vibe Coding) with production AI architecture — MCP, Skills, Plugins, Connectors & Agents.
+
+### Advanced Certificate in Python & Agentic AI (https://futurevisioncomputers.com/pythonagentic-ai/)
+- **Module 01: Core Python Programming** — Build a rock-solid Python foundation from scratch — syntax to data structures.
+- **Module 02: OOP, RegEx & Databases** — Object-oriented design, pattern matching and databases in Python.
+- **Module 03: Advanced SQL** — Solve real business problems with advanced SQL on industry datasets.
+- **Module 04: Introduction to AI & Data Science** — Understand AI, ML, DL & Agentic AI, the math behind them, and the Python AI stack.
+- **Module 05: Deep Learning Essentials** — Neural networks, advanced architectures and classical ML for real use cases.
+- **Module 06: Language Models & LLMs** — How large language models work — the engine behind AI agents.
+- **Module 07: Advanced Deep Learning** — Industry-standard architectures, attention and transformers in depth.
+- **Module 08: AI System Design** — Design and orchestrate production AI and agent systems.
+- **Module 09: RAG & Agentic Foundations** — Retrieval-augmented generation, embeddings, vector databases and agentic systems.
+- **Module 10: Agentic AI Specialisation** — Build real autonomous AI agents with LangChain, LangGraph, Hugging Face & automation tools.
+- **Module 11: AI Platforms, MCP, Plugins & Connectors** — Architect extensible AI platforms and developer workflows — Vibe Coding, Skills, MCP Servers, Plugins & Connectors.
+- **Module 12: Agentic AI Systems** — Architect autonomous AI agents that plan, reason, use tools and act toward goals.
+- **Module 13: Industry Capstone** — End-to-end capstone projects across 12+ business domains with expert feedback.
+
+### Frontend Development, MERN & AI UI/UX (https://futurevisioncomputers.com/frontend-development/)
+- **Module 01: Stage 1: The Interactive Web Canvas (HTML5, CSS3 & JavaScript)** — Build responsive, accessible multi-page sites and API-powered JS web apps from scratch.
+- **Module 02: Stage 2: The Full-Stack Engine (MERN Stack & Cloud APIs)** — Build backend REST APIs with Node, Express & MongoDB and modern frontends in React.js.
+- **Module 03: Stage 3: The Experience Studio (UI/UX Strategy & Figma)** — Turn user research into scalable Figma design systems, clickable prototypes & Dev Mode handoffs.
+- **Module 04: Stage 4: AI UI/UX, Vibe Coding & AI-Powered MERN Apps** — Combine AI-assisted design-to-code with production AI integration (APIs, Skills, MCP, Plugins & Connectors) and ship your flagship capstone.
+
+### C Programming Course (https://futurevisioncomputers.com/c-programming/)
+- **Module 01: Overview of Programming Languages** — Understand what C is, why it matters and get your environment ready.
+- **Module 02: Data Types, Constants & Variables** — The building blocks — how C stores and handles data.
+- **Module 03: Statements & Control Flow** — Make decisions and repeat actions — the core of program logic.
+- **Module 04: Functions** — Write reusable, modular code and pass data between functions.
+- **Module 05: Pointers** — Master C's most powerful feature — direct memory access.
+- **Module 06: Arrays** — Store and process collections of data, including 2-D arrays.
+- **Module 07: Strings** — Work with text using C's string library functions.
+- **Module 08: Structures** — Group related data together into custom data types.
+- **Module 09: File Operations** — Read from and write to real files on disk.
+- **Module 10: AI-Assisted C Coding & Debugging** — Use AI to trace pointers and memory, resolve compiler errors, test edge cases, and build cleaner C programs.
+
+### C++ Programming Course (https://futurevisioncomputers.com/cpp-programming/)
+- **Module 01: Introduction to C++** — Understand what C++ is, why it matters and set up your environment.
+- **Module 02: Data Types, Variables & Operators** — The building blocks — how C++ stores and works with data.
+- **Module 03: Control Statements** — Make decisions and repeat actions — the core of program logic.
+- **Module 04: Functions** — Write reusable, modular code with C++ function features.
+- **Module 05: Arrays & Strings** — Store and process collections of data and text.
+- **Module 06: Pointers & References** — Work directly with memory — C++'s powerful low-level control.
+- **Module 07: Classes & Objects (OOP)** — Enter object-oriented programming — the heart of C++.
+- **Module 08: Constructors & Destructors** — Control how objects are created and destroyed.
+- **Module 09: Inheritance** — Reuse and extend code by building class hierarchies.
+- **Module 10: Polymorphism** — Write flexible code with overloading and virtual functions.
+- **Module 11: Templates & Exception Handling** — Write generic, reusable and robust programs.
+- **Module 12: File Handling & STL Basics** — Persist data to files and use ready-made C++ containers.
+- **Module 13: AI-Assisted C++ Engineering & Debugging** — Use AI to design cleaner OOP classes, resolve compiler/template errors, test edge cases, and ship safer C++ code.
+
+### Advanced Excel (https://futurevisioncomputers.com/advanced-excel/)
+- **Module 01: Excel Basics & File Management** — Get comfortable with the Excel interface, sheets, shortcuts and printing.
+- **Module 02: Formatting, Validation & Charts** — Format professionally, protect data and build powerful visuals.
+- **Module 03: Advanced Formulas & Functions** — Master the core and advanced functions used in real analysis.
+- **Module 04: Modelling, Automation & Pivot Tables** — Model scenarios, optimise and summarise large datasets.
+- **Module 05: Excel Dashboards & Case Studies** — Build interactive dashboards on real industrial datasets.
+- **Module 06: AI with Analysis** — Use AI to clean, analyse and tell stories with your data faster.
+
+### Advanced Excel & Power BI (https://futurevisioncomputers.com/excel-powerbi/)
+- **Module 01: Excel Basics & File Management** — Get comfortable with the Excel interface, sheets, shortcuts and printing.
+- **Module 02: Formatting, Validation & Charts** — Format professionally, protect data and build powerful visuals.
+- **Module 03: Advanced Formulas & Functions** — Master the core and advanced functions used in real analysis.
+- **Module 04: Modelling, Automation & Pivot Tables** — Model scenarios, optimise and summarise large datasets.
+- **Module 05: Excel Dashboards & Case Studies** — Build interactive dashboards on real industrial datasets.
+- **Module 06: AI-Powered Excel & Automated Reporting** — Use AI to write complex formulas, clean messy spreadsheets, automate MIS workflows, and surface insights fast.
+- **Module 01: Introduction to Power BI** — Understand the Power BI ecosystem and set up your workspace.
+- **Module 02: Data Preparation & Transformation** — Clean, merge and structure data with Power Query Editor.
+- **Module 03: Data Modelling** — Build a reliable, high-performance data model.
+- **Module 04: Data Visualization** — Design interactive, business-ready dashboards.
+- **Module 05: Working with DAX** — Write DAX for dynamic KPIs and business logic.
+- **Module 06: AI with Analysis** — Use AI to clean, analyse and tell stories with your data.
+
+### Power BI (https://futurevisioncomputers.com/power-bi/)
+- **Module 01: Introduction to Power BI** — Understand the Power BI ecosystem and set up your workspace.
+- **Module 02: Data Preparation & Transformation** — Clean, merge and structure data with Power Query Editor.
+- **Module 03: Data Modelling** — Build a reliable, high-performance data model.
+- **Module 04: Data Visualization** — Design interactive, business-ready dashboards.
+- **Module 05: Working with DAX** — Write DAX for dynamic KPIs and business logic.
+- **Module 06: AI with Analysis** — Use AI to clean, analyse and tell stories with your data.
+
+### Business Analytics Course (https://futurevisioncomputers.com/business-analytics/)
+- **Module 01: Introduction to Business Analytics** — Where analytics fits in business and how data-driven decisions are made.
+- **Module 02: Business-Ready Data using Excel** — Clean, model and present business data like a professional in Excel.
+- **Module 03: Business Data Querying using SQL** — Retrieve and analyse business data directly from databases.
+- **Module 04: Business Intelligence using Power BI** — Build interactive, real-time dashboards that drive decisions.
+- **Module 05: AI-Powered Business Analytics & Automation** — Use AI across Excel, SQL, and Power BI to query data faster, automate MIS briefs, and uncover business insights.
+- **Module 06: EDA Capstone Projects** — End-to-end exploratory analysis on real business problems.
+
+### Advanced Data Analytics (https://futurevisioncomputers.com/data-analytics/)
+- **Module 01: Introduction to Data Analytics** — Foundations of how organisations turn data into decisions across industries.
+- **Module 02: Business-Ready Data using Excel** — Clean, model and automate business data with advanced Excel.
+- **Module 03: Data Querying & Analysis using SQL** — Retrieve and analyse raw business data directly from databases.
+- **Module 04: Business Intelligence using Power BI** — Build interactive, real-time dashboards and scalable reporting.
+- **Module 05: AI for Data-Driven Decision-Making** — Use Agentic AI to clean, analyse and tell stories with data.
+- **Module 06: Core Python Programming** — Automate analysis and calculations with Python from scratch.
+- **Module 07: NumPy & Pandas for Data Analysis** — Crunch large datasets and build a single source of truth.
+- **Module 08: Data Visualization & Statistics** — Visualise data and apply statistics to uncover real patterns.
+- **Module 09: R Programming for Analytics** — Statistical computing and visualisation with R & RStudio.
+- **Module 10: Agentic AI for Analysis** — Let autonomous AI agents clean, analyse and visualise while you drive strategy.
+- **Module 11: Capstone EDA Projects** — End-to-end exploratory analysis on real business problems.
+- **Module 12: AI Analytics Platforms, MCP & Connectors** — Turn AI into an analytics co-pilot — Vibe Coding, reusable Skills, live report outputs, MCP & data Connectors.
+- **Module 13: Agentic AI for Analytics** — Build autonomous AI agents that analyse data, run tasks and act toward business goals.
+- **Module 14: Career Launch & Profile Building** — Specialised coaching to make you hireable and interview-ready.
+
+### Financial Modelling & Analytics (https://futurevisioncomputers.com/financial-modelling-analytics/)
+- **Module 01: Course 1: Introduction to Data Analytics** — Foundations of data-driven decision making, data types and sourcing market & non-market company data.
+- **Module 02: Course 2: Preparing Business-Ready Data using Excel** — Master advanced Excel formulas, What-If modelling, Solver, PivotTables and executive dashboards.
+- **Module 03: Course 3: Financial Modelling & Analytics** — Core corporate finance, asset valuation, investment criteria, risk-return & Python pricing models.
+- **Module 04: Course 4: Data Querying & Analysis using SQL** — Retrieve, join, aggregate and analyse relational company databases with SQL.
+- **Module 05: Course 5: Business Intelligence using Power BI** — Transform raw sources in Power Query, build star-schema data models, DAX KPIs and live dashboards.
+- **Module 06: Course 6: AI for Financial Modelling & Connected Analytics** — Use AI across Excel, valuation models, SQL, and Power BI to audit formulas, connect data, and automate finance briefs.
+- **Module 07: Course 7: Core Python Programming** — Build programming logic in Python and Jupyter Notebook for financial and data automation.
+- **Module 08: Course 8: Numerical Computing with NumPy** — Perform fast vectorized calculations, statistical aggregations and matrix operations.
+- **Module 09: Course 9: Data Analysis with Pandas** — Clean, merge, group and analyse tabular and time-series datasets in Pandas.
+- **Module 10: Course 10: Data Visualization with Matplotlib & Seaborn** — Create publication-grade charts, subplots, heatmaps and correlation visuals.
+- **Module 11: Course 11: Statistics Essentials & Exploratory Data Analysis** — Master descriptive/inferential statistics, regression, A/B testing and the complete EDA workflow.
+- **Module 12: Course 12: Vibe Coding & Finance EDA Capstone Projects** — Apply Human-AI prompt workflows and complete 5 real-world finance & risk capstones.
+
+### Advanced Certificate in Data Science & Agentic AI (https://futurevisioncomputers.com/data-science/)
+- **Module 01: Introduction to Data Analytics** — How organisations turn data into decisions across every industry.
+- **Module 02: Data Preparation & Analysis using Excel** — Clean, model and automate business data with advanced Excel.
+- **Module 03: Data Querying & Analysis using SQL** — Retrieve and analyse raw business data directly from databases.
+- **Module 04: Data Analysis using Power BI** — Build interactive, real-time dashboards and scalable reporting.
+- **Module 05: Core Python Programming** — Automate analysis and calculations with Python from scratch.
+- **Module 06: NumPy & Pandas for Data Analysis** — Crunch large datasets and build a single source of truth.
+- **Module 07: Data Visualization (Matplotlib & Seaborn)** — Turn analysis into clear, compelling visual stories.
+- **Module 08: Statistics Essentials & EDA** — Apply statistics and exploratory analysis to uncover real patterns.
+- **Module 09: AI-Driven Analysis with Agentic AI** — Use AI agents to clean, analyse and tell stories with data.
+- **Module 10: Foundations of Machine Learning** — Train industry-standard ML models to predict and automate insights.
+- **Module 11: Deep Learning & NLP** — Build neural networks for images, sequences and human language.
+- **Module 12: AI Co-Pilots, Vibe Coding, Skills & MCP** — Use modern AI workflows across data science — Vibe Coding, Reusable Skills, Plugins, Workspaces, Interactive Artifacts, Connectors & MCP.
+- **Module 13: Agentic AI Systems** — Build autonomous AI agents that plan, use tools and act toward goals.
+- **Module 14: Deployment, Capstone & Portfolio** — Ship models and build a job-winning portfolio with Agentic AI.
+
+### Advanced Computer Accounting with GST & Zoho Books (https://futurevisioncomputers.com/advanced-computer-accounting/)
+- **Module 01: Basic & Service Accounting** — Accounting fundamentals and daily transactions in Tally Prime.
+- **Module 02: Trading & Inventory with GST** — GST billing, purchase/sale bills and inventory management.
+- **Module 03: GST in Tally Prime** — Master CGST, SGST, IGST, ITC, e-way bills and GST invoices.
+- **Module 04: Reports: GST, TDS & Income Tax** — Generate real-time financial and compliance reports.
+- **Module 01: Tally Prime: Industrial & Advanced** — Advanced Tally features for manufacturing, payroll, TDS, multi-rate GST and management reporting.
+- **Module 02: Zoho Books: Cloud Accounting** — Set up and run a business fully in the cloud — invoicing, payments, banking, GST and team collaboration with Zoho Books.
+- **Module 03: Zoho Books: Inventory & Financial Reports** — Real-time stock tracking, multi-warehouse management and complete financial statements inside Zoho Books.
+- **Module 04: AI-Assisted Accounting, GST Reconciliation & Office Automation** — Speed up invoice entry, GSTR/bank reconciliation, monthly closings & P&L summaries using tool-agnostic AI workflows with statutory verification.
+
+### Professional Business Finance & Accounting (https://futurevisioncomputers.com/business-finance-accounting/)
+- **Module 01: Preparing Business-Ready Data using Excel** — Clean, model and present business data professionally in Excel.
+- **Module 02: Building Accurate Records using Tally Prime** — Full accounting with GST, inventory, payroll and industrial projects.
+- **Module 03: Smart Accounting using Zoho Books** — Cloud accounting — invoicing, expenses, banking and GST automation.
+- **Module 04: Business Intelligence using Power BI** — Model data and build interactive dashboards with DAX.
+- **Module 05: AI-Assisted Finance, Accounting & BI Workflows** — Combine AI with Excel, Tally Prime, Zoho Books, and Power BI to speed up formulas, reconciliation, and management reporting — with human verification.
+
+### Tally Prime with GST (https://futurevisioncomputers.com/tally-prime-gst/)
+- **Module 01: Basic & Service Accounting** — Accounting fundamentals and daily transactions in Tally Prime.
+- **Module 02: Trading & Inventory with GST** — GST billing, purchase/sale bills and inventory management.
+- **Module 03: GST in Tally Prime** — Master CGST, SGST, IGST, ITC, e-way bills and GST invoices.
+- **Module 04: Advanced Entries in Tally Prime** — Orders, godowns, payroll, TDS and more advanced transactions.
+- **Module 05: Reports: GST, TDS & Income Tax** — Generate real-time financial and compliance reports.
+
+### Advanced Graphic Designing with Gen AI (https://futurevisioncomputers.com/graphic-designing/)
+- **Module 01: Fundamentals of Design** — Contrast, alignment, repetition, hierarchy and balance — plus decoding brand language, combining type & imagery and visual persuasion.
+- **Module 02: Design for Print** — Grid systems, layout & page design, type for print, usability and printing techniques. Project: brochures, posters, business cards, flyers & logos.
+- **Module 03: Design for Digital** — Designing for social media screens, setting a visual language & concept, and storyboarding. Project: creatives for social media.
+- **Module 04: Brand Identity Design** — Brand consistency, visual storytelling and professional presentation. Project: logo design, package design and 3D mockups.
+- **Module 05: Adobe Photoshop** — Image editing, selection & masking, layers & compositing, retouching, filters & effects, text and advanced compositing techniques.
+- **Module 06: Adobe Illustrator** — Shapes & paths, the pen tool, colours & gradients, colour management, brush tools and advanced typography & text effects.
+- **Module 07: Product & Package Design** — Detailed vector designs, 3D models in Adobe Dimension, materials & textures, lighting, camera perspective and realistic mockups.
+- **Module 08: Adobe Lightroom** — Importing & organising photos, the library module, basic & advanced editing, presets & profiles, retouching and exporting.
+- **Module 09: Canva** — Fast graphic design, social posts & presentations, image editing, typography, collaboration, animation, video and social media marketing.
+- **Module 10: Video Editing — Premiere Pro** — Timeline editing, transitions, audio editing, colour correction & grading, titles, multicam and exporting. Project: multicam, short films & social content.
+- **Module 11: Motion Graphics — After Effects** — Keyframe animation, masks, compositing, text animation, motion tracking and 3D. Project: character animation, product animation & wedding invitations.
+- **Module 12: 3D Design with Blender** — Modeling & sculpting, texturing, shading & UV mapping, lighting & rendering, rigging & animation, physics simulations and motion tracking.
+- **Module 13: Claude & Agentic AI for Designers** — Use Claude and Agentic AI to ideate, generate assets, automate repetitive design tasks and build AI-assisted creative workflows.
+- **Module 14: CGI Advertisements** — Blender basics, camera tracking, realistic CGI, working with 3D assets, scene optimisation and photoreal product ads with industrial projects.
+- **Module 15: 20+ AI Designing Tools** — Adobe Firefly, Media.io, AutoDraw, Let’s Enhance, PicWish and 20+ more AI tools woven through the course to design, enhance and produce work faster.
+
+### Digital Marketing with Strategies & Business Automation (https://futurevisioncomputers.com/digital-marketing-seo/)
+- **Module 01: Digital Marketing Foundations with AI** — The core skills every marketer must own, supercharged with AI.
+- **Module 02: Social Media & Creative Design** — Build brands people follow — and design that stops the scroll.
+- **Module 03: Paid Advertising — Google & Meta** — Turn ad budgets into predictable, trackable revenue.
+- **Module 04: Website Designing & SEO** — Build sites that look great and rank on page one.
+- **Module 05: Agentic AI & Business Automation** — Build AI systems that sell and follow up 24/7.
+- **Module 06: Analytics, Freelancing & Career** — Prove your impact and turn skills into income.
+
+### Computer Basics & Gen AI Foundation (https://futurevisioncomputers.com/computer-basics-genai/)
+- **Module 01: MS Word 365** — Create professional documents and draft faster with AI writing tools built in.
+- **Module 02: MS Excel 365** — Organise data, use formulas and build real business sheets.
+- **Module 03: MS PowerPoint 365** — Design business-ready presentations with visuals and multimedia.
+- **Module 04: Using the Internet** — Browse, research, email and manage files safely online.
+- **Module 05: Using Generative AI** — Use AI tools to create content, visuals and boost productivity.
+
+### Professional Office & Generative AI Essentials (https://futurevisioncomputers.com/professional-office-genai/)
+- **Module 01: MS Word 365 + AI** — Create professional documents and draft faster with AI writing tools built in.
+- **Module 02: MS Excel 365 (Advanced)** — From data entry to VLOOKUP, XLOOKUP and Pivot Tables for real reporting.
+- **Module 03: MS PowerPoint 365** — Design business-ready presentations with visuals and multimedia.
+- **Module 04: Using the Internet** — Browse, research, email and manage files safely online.
+- **Module 05: Using Generative AI** — Master Google Gemini, Google AI Studio and AI image generation for content, prompts and productivity.
