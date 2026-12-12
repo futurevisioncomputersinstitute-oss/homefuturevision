@@ -52,9 +52,9 @@ These run at the institute but have no dedicated page yet, so ask directly for f
 
 - [Blog home](https://futurevisioncomputers.com/blog/): Plain-English guides from the trainers at the institute.
 - [Data & Analytics articles](https://futurevisioncomputers.com/blog/category/data-analytics/): Excel, Power BI, SQL and data analytics explained plainly, from the trainers who teach these courses in Surat.
-- [Python & AI articles](https://futurevisioncomputers.com/blog/category/python-ai/): Python, data science, generative AI and agentic AI: what to learn, in what order, and what it leads to.
+- [Python & AI articles](https://futurevisioncomputers.com/blog/category/python-ai/): Python, data science, generative AI and agentic AI explained plainly: what to learn, in what order, and which career path it leads to.
 - [Accounting & Tally articles](https://futurevisioncomputers.com/blog/category/accounting-tally/): Tally Prime, GST, Zoho Books and computerised accounting, with practical answers for students and business owners.
-- [Digital Marketing articles](https://futurevisioncomputers.com/blog/category/digital-marketing/): SEO, social media, ads and marketing automation, and what actually works for small businesses in India.
+- [Digital Marketing articles](https://futurevisioncomputers.com/blog/category/digital-marketing/): SEO, Google Business Profile, paid ads and marketing automation: practical guides on what works for small businesses in Surat and India.
 - [Computer Basics & Office articles](https://futurevisioncomputers.com/blog/category/computer-basics/): MS Office, everyday AI tools and computer fundamentals for school students, job seekers and working professionals.
 - [SQL for beginners: why analysts learn it](https://futurevisioncomputers.com/blog/sql-for-beginners-why-analysts-learn-it/): Why do data analysts learn SQL? See how SQL differs from Excel, the 6 queries beginners use daily, where SQL falls short, and where to start.
 - [Advanced Python & Agentic AI: a practical buying guide](https://futurevisioncomputers.com/blog/advanced-python-and-agentic-ai-developer-a-practical-buying-guide/): How to evaluate an Advanced Python and Agentic AI course: core Python skills, APIs, agent workflows, red flags to check, and track options.

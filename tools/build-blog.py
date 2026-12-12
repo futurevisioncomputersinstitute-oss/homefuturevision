@@ -673,7 +673,7 @@ def listing(posts, cats, *, current=None):
         c = cats[current]
         shown = [p for p in posts if p["category"] == current]
         path = f"/blog/category/{current}/"
-        title = f"{c['name']} articles | Future Vision Computer Institute"
+        title = f"{c['name']} articles | Future Vision"
         desc = c["blurb"]
         h1, dek = c["name"], c["blurb"]
         crumbs = [("Home", "/"), ("Blog", "/blog/"), (c["name"], None)]
