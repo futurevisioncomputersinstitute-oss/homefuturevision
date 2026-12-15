@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Monthly GST compliance cycle from invoice to GSTR-3B payment</title>
+  <desc>Three-stage monthly GST workflow: first record sales and purchase invoices with HSN or SAC codes and file GSTR-1, second verify eligible Input Tax Credit in GSTR-2B, and third pay net GST liability in GSTR-3B.</desc>
+
+  <!-- Stage 1 -->
+  <rect x="18" y="24" width="182" height="226" rx="18" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="1.5"/>
+  <rect x="34" y="40" width="96" height="26" rx="13" fill="#2a5fa0"/>
+  <text x="82" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1. GSTR-1</text>
+  <text x="34" y="92" font-size="16" font-weight="800" fill="#0f2747">Report sales</text>
+  <text x="34" y="118" font-size="13" fill="#44546b">Upload B2B bills,</text>
+  <text x="34" y="138" font-size="13" fill="#44546b">B2C totals, debit</text>
+  <text x="34" y="158" font-size="13" fill="#44546b">and credit notes,</text>
+  <text x="34" y="178" font-size="13" fill="#44546b">plus HSN / SAC.</text>
+  <rect x="34" y="200" width="150" height="32" rx="8" fill="#ffffff"/>
+  <text x="109" y="221" text-anchor="middle" font-size="12" font-weight="700" fill="#2a5fa0">Disclosure only</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M204 136 L225 136" stroke="#0f2747" stroke-width="2.5" fill="none"/>
+  <polygon points="223,130 233,136 223,142" fill="#0f2747"/>
+
+  <!-- Stage 2 -->
+  <rect x="234" y="24" width="176" height="226" rx="18" fill="#fdf3d4" stroke="#d99b16" stroke-width="1.5"/>
+  <rect x="250" y="40" width="96" height="26" rx="13" fill="#0f2747"/>
+  <text x="298" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#f2b01e">2. GSTR-2B</text>
+  <text x="250" y="92" font-size="16" font-weight="800" fill="#0f2747">Match ITC</text>
+  <text x="250" y="118" font-size="13" fill="#44546b">Auto-drafted from</text>
+  <text x="250" y="138" font-size="13" fill="#44546b">your suppliers&apos;</text>
+  <text x="250" y="158" font-size="13" fill="#44546b">filed GSTR-1</text>
+  <text x="250" y="178" font-size="13" fill="#44546b">purchase bills.</text>
+  <rect x="250" y="200" width="144" height="32" rx="8" fill="#ffffff"/>
+  <text x="322" y="221" text-anchor="middle" font-size="12" font-weight="700" fill="#0f2747">Check credit first</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M414 136 L435 136" stroke="#0f2747" stroke-width="2.5" fill="none"/>
+  <polygon points="433,130 443,136 433,142" fill="#0f2747"/>
+
+  <!-- Stage 3 -->
+  <rect x="444" y="24" width="178" height="226" rx="18" fill="#e3f4ec" stroke="#128263" stroke-width="1.5"/>
+  <rect x="460" y="40" width="96" height="26" rx="13" fill="#128263"/>
+  <text x="508" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3. GSTR-3B</text>
+  <text x="460" y="92" font-size="16" font-weight="800" fill="#0f2747">Offset &amp; pay</text>
+  <text x="460" y="118" font-size="13" fill="#44546b">Output GST minus</text>
+  <text x="460" y="138" font-size="13" fill="#44546b">eligible ITC equals</text>
+  <text x="460" y="158" font-size="13" fill="#44546b">net tax paid by</text>
+  <text x="460" y="178" font-size="13" fill="#44546b">credit or cash.</text>
+  <rect x="460" y="200" width="146" height="32" rx="8" fill="#ffffff"/>
+  <text x="533" y="221" text-anchor="middle" font-size="12" font-weight="700" fill="#128263">Final tax payment</text>
+
+  <!-- Bottom rule -->
+  <rect x="18" y="270" width="604" height="30" rx="8" fill="#f4f8fd" stroke="#dde6f2"/>
+  <text x="320" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2747">Clean books before filing: match every purchase invoice against GSTR-2B before paying</text>
+</svg>
