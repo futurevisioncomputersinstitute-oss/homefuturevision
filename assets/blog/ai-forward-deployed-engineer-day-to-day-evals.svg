@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>How an AI Forward Deployed Engineer tests workflows with evals</title>
+  <desc>Three-step diagram showing real client failure tickets entering an evaluation loop with code-based, model-based, and human graders before safe production deployment and product team feedback.</desc>
+
+  <!-- Left box: Real tickets -->
+  <rect x="18" y="28" width="168" height="222" rx="16" fill="#fdf3d4" stroke="#d99b16" stroke-width="1.5"/>
+  <rect x="32" y="42" width="108" height="24" rx="12" fill="#0f2747"/>
+  <text x="86" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#f2b01e">Field Inputs</text>
+  <text x="32" y="90" font-size="14" font-weight="800" fill="#0f2747">Real Tickets</text>
+  <rect x="32" y="106" width="140" height="36" rx="8" fill="#ffffff"/>
+  <text x="42" y="128" font-size="11.5" fill="#44546b">Scanned GST PDFs</text>
+  <rect x="32" y="150" width="140" height="36" rx="8" fill="#ffffff"/>
+  <text x="42" y="172" font-size="11.5" fill="#44546b">SQL lookup edge cases</text>
+  <rect x="32" y="194" width="140" height="36" rx="8" fill="#ffffff"/>
+  <text x="42" y="216" font-size="11.5" fill="#44546b">Blocked user queries</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M192 138 L216 138" stroke="#0f2747" stroke-width="2" fill="none"/>
+  <polygon points="214,133 222,138 214,143" fill="#0f2747"/>
+
+  <!-- Middle box: Eval Graders -->
+  <rect x="226" y="28" width="194" height="222" rx="16" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="1.5"/>
+  <rect x="240" y="42" width="124" height="24" rx="12" fill="#2a5fa0"/>
+  <text x="302" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Eval Suite</text>
+  <text x="240" y="90" font-size="14" font-weight="800" fill="#0f2747">Transcript Checks</text>
+  <rect x="240" y="106" width="166" height="36" rx="8" fill="#ffffff"/>
+  <text x="250" y="128" font-size="11.5" fill="#0f2747" font-weight="700">1. Code checks</text>
+  <text x="342" y="128" font-size="11" fill="#44546b">(schemas)</text>
+  <rect x="240" y="150" width="166" height="36" rx="8" fill="#ffffff"/>
+  <text x="250" y="172" font-size="11.5" fill="#0f2747" font-weight="700">2. Model graders</text>
+  <text x="355" y="172" font-size="11" fill="#44546b">(steps)</text>
+  <rect x="240" y="194" width="166" height="36" rx="8" fill="#ffffff"/>
+  <text x="250" y="216" font-size="11.5" fill="#0f2747" font-weight="700">3. Human calibration</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M426 138 L450 138" stroke="#0f2747" stroke-width="2" fill="none"/>
+  <polygon points="448,133 456,138 448,143" fill="#0f2747"/>
+
+  <!-- Right box: Safe Release -->
+  <rect x="460" y="28" width="162" height="222" rx="16" fill="#e3f4ec" stroke="#128263" stroke-width="1.5"/>
+  <rect x="474" y="42" width="112" height="24" rx="12" fill="#128263"/>
+  <text x="530" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Production</text>
+  <text x="474" y="90" font-size="14" font-weight="800" fill="#0f2747">Safe Release</text>
+  <rect x="474" y="106" width="134" height="36" rx="8" fill="#ffffff"/>
+  <text x="484" y="128" font-size="11.5" fill="#44546b">Human review gate</text>
+  <rect x="474" y="150" width="134" height="36" rx="8" fill="#ffffff"/>
+  <text x="484" y="172" font-size="11.5" fill="#44546b">Latency &amp; cost logs</text>
+  <rect x="474" y="194" width="134" height="36" rx="8" fill="#ffffff"/>
+  <text x="484" y="216" font-size="11.5" fill="#44546b">Core platform notes</text>
+
+  <!-- Bottom summary -->
+  <rect x="18" y="268" width="604" height="34" rx="8" fill="#f4f8fd" stroke="#dde6f2"/>
+  <text x="320" y="289" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f2747">Evals catch broken tool calls and schema bugs before staff rely on live AI output</text>
+</svg>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What an AI Forward Deployed Engineer does day to day</title>
+<meta name="description" content="What an AI Forward Deployed Engineer does day to day: client discovery, data audits, FastAPI workflows, evals, and production rollout.">
+<link rel="canonical" href="https://futurevisioncomputers.com/blog/ai-forward-deployed-engineer-day-to-day/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What an AI Forward Deployed Engineer does day to day">
+<meta property="og:description" content="What an AI Forward Deployed Engineer does day to day: client discovery, data audits, FastAPI workflows, evals, and production rollout.">
+<meta property="og:url" content="https://futurevisioncomputers.com/blog/ai-forward-deployed-engineer-day-to-day/">
+<meta property="og:image" content="https://futurevisioncomputers.com/assets/blog/ai-forward-deployed-engineer-day-to-day-cover.jpg">
+<meta property="og:image:alt" content="Future Vision Computer Institute, Surat">
+<meta property="og:site_name" content="Future Vision Computer Institute">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What an AI Forward Deployed Engineer does day to day">
+<meta name="twitter:description" content="What an AI Forward Deployed Engineer does day to day: client discovery, data audits, FastAPI workflows, evals, and production rollout.">
+<meta name="twitter:image" content="https://futurevisioncomputers.com/assets/blog/ai-forward-deployed-engineer-day-to-day-cover.jpg">
+<meta name="theme-color" content="#0f2747">
+<link rel="stylesheet" href="/assets/fv-site-chrome.css?v=e3a62bf5">
+<link rel="stylesheet" href="/assets/fv-theme.css">
+<link rel="stylesheet" href="/assets/fv-blog.css">
+<script src="/fv-mob.js?v=30"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "EducationalOrganization",
+        "LocalBusiness"
+      ],
+      "@id": "https://futurevisioncomputers.com/#org",
+      "name": "Future Vision Computer Institute",
+      "alternateName": "Future Vision Computers",
+      "url": "https://futurevisioncomputers.com/",
+      "telephone": "+91-98257-71678",
+      "logo": "https://futurevisioncomputers.com/assets/prerendered/89055029bb97a967.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "G-40, Navmangalam Complex, Opp. Agrasen Bhavan, Citylight",
+        "addressLocality": "Surat",
+        "addressRegion": "Gujarat",
+        "postalCode": "395007",
+        "addressCountry": "IN"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Surat"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 21.1635452,
+        "longitude": 72.7930476
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "10:00",
+        "closes": "19:00"
+      },
+      "department": [
+        {
+          "@type": [
+            "EducationalOrganization",
+            "LocalBusiness"
+          ],
+          "name": "Future Vision Computer Institute - Citylight",
+          "telephone": "+919825771678",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "G-40, Navmangalam Complex, Opp. Agrasen Bhavan, Citylight",
+            "addressLocality": "Surat",
+            "addressRegion": "Gujarat",
+            "postalCode": "395007",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.1635452,
+            "longitude": 72.7930476
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "19:00"
+          }
+        },
+        {
+          "@type": [
+            "EducationalOrganization",
+            "LocalBusiness"
+          ],
+          "name": "Future Vision Computer Institute - Vesu",
+          "telephone": "+919825771678",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "G-48-B, J9 High Street, Canal Road, Vesu",
+            "addressLocality": "Surat",
+            "addressRegion": "Gujarat",
+            "postalCode": "395007",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.1459196,
+            "longitude": 72.7834767
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "19:00"
+          }
+        },
+        {
+          "@type": [
+            "EducationalOrganization",
+            "LocalBusiness"
+          ],
+          "name": "Future Vision Computer Institute - Pal",
+          "telephone": "+919825771678",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "115, Raj Victoria Complex, New Pal Lake Rd, near Galaxy Circle, Pal Gam",
+            "addressLocality": "Surat",
+            "addressRegion": "Gujarat",
+            "postalCode": "395009",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.1929034,
+            "longitude": 72.7775435
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "19:00"
+          }
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/future-vision-computer-institute-surat/",
+        "https://www.youtube.com/@futurevisioncomputers",
+        "https://www.facebook.com/futurevisioncomputer/",
+        "https://www.justdial.com/Surat/Future-Vision-Computers-Computer-Institute-In-Pal-Adajan-Near-Galaxy-Circle-Pal-Gam/0261PX261-X261-230328191130-R8G3_BZDET",
+        "https://www.indiamart.com/future-vision-computer/"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://futurevisioncomputers.com/blog/ai-forward-deployed-engineer-day-to-day/#post",
+      "headline": "What an AI Forward Deployed Engineer does day to day",
+      "description": "What an AI Forward Deployed Engineer does day to day: client discovery, data audits, FastAPI workflows, evals, and production rollout.",
+      "url": "https://futurevisioncomputers.com/blog/ai-forward-deployed-engineer-day-to-day/",
+      "mainEntityOfPage": "https://futurevisioncomputers.com/blog/ai-forward-deployed-engineer-day-to-day/",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "en-IN",
+      "image": "https://futurevisioncomputers.com/assets/blog/ai-forward-deployed-engineer-day-to-day-cover.jpg",
+      "articleSection": "Python & AI",
+      "publisher": {
+        "@id": "https://futurevisioncomputers.com/#org"
+      },
+      "author": {
+        "@id": "https://futurevisioncomputers.com/#org"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Wikipedia: Forward-deployed engineer",
+          "url": "https://en.wikipedia.org/wiki/Forward_deployed_engineer"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Anthropic: Building effective agents",
+          "url": "https://www.anthropic.com/research/building-effective-agents"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Anthropic: Demystifying evals for AI agents",
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "FastAPI: Official documentation",
+          "url": "https://fastapi.tiangolo.com/"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://futurevisioncomputers.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://futurevisioncomputers.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Python & AI",
+          "item": "https://futurevisioncomputers.com/blog/category/python-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "What an AI Forward Deployed Engineer does day to day"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does an AI Forward Deployed Engineer write production code every day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, coding is a core part of the job, though it rarely starts on hour one. An FDE splits time between talking with client users, writing Python, SQL, and FastAPI integrations, building eval suites, and monitoring live workflows."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much of an AI FDE’s week is client meetings versus engineering?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discovery and check-in meetings usually cluster at the start and end of a sprint when scoping problems or reviewing live results. Most of the middle stretch goes into data mapping, API integrations, prompt or retrieval tuning, and debugging traces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do FDEs spend so much time on evals instead of just prompting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A prompt that works twice in a chat window often breaks on messy client inputs, missing database fields, or strict compliance rules. Systematic evals across real transcripts prove accuracy before deployment and catch regressions whenever a model or tool changes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a beginner in Surat learn the tools needed for FDE-style AI roles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, provided you learn in order instead of skipping fundamentals. Start with Python Foundations (1.5 months), build backend APIs, SQL, FastAPI, and MCP in Professional Python Developer (4 months), or complete the 11-month Advanced Certificate in Python & Agentic AI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a Solutions Architect and an AI FDE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Solutions Architect focuses mainly on high-level system design, cloud diagrams, and technical pre-sales guidance. An AI Forward Deployed Engineer goes further by writing, testing, and shipping the actual Python code, data pipelines, and eval harnesses inside the client workflow."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"X5iPv1UCtttKDRA5G33rBg",debug:true});(function(w){var f=w.fetch;if(!f||w.__oaiqLead)return;w.__oaiqLead=1;w.fetch=function(u){try{var s=typeof u==='string'?u:(u&&u.url);if(s&&s.indexOf('script.google.com/macros')>-1&&w.oaiq)w.oaiq('measure','lead_created',{type:'customer_action'})}catch(e){}return f.apply(this,arguments)}})(window);</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "7qoy7luf48");
+</script>
+<script>/* Google tag: load on first interaction or after 6.0s. The gtag() stub below queues events meanwhile, so none are lost. */(function(){if(window.__fvGtagBoot)return;window.__fvGtagBoot=1;var ev=['scroll','pointerdown','keydown','touchstart'];function inject(){if(window.__fvGtagLoaded)return;window.__fvGtagLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1X52MQJ51V';document.head.appendChild(s)}function go(){if(window.__fvGtagQueued)return;window.__fvGtagQueued=1;ev.forEach(function(e){removeEventListener(e,go)});(window.requestIdleCallback||function(f){setTimeout(f,1)})(inject,{timeout:300})}ev.forEach(function(e){addEventListener(e,go,{passive:true})});setTimeout(go,6000)})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1X52MQJ51V');
+</script>
+</head>
+<body class="fv-blogpage">
+
+<div class="fv-progress" id="fvProgress" aria-hidden="true"></div>
+
+<header class="fv-hdr">
+  <div class="fv-hdr-inner">
+    <button id="fv-ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button><a href="https://futurevisioncomputers.com/" style="display: flex; align-items: center; text-decoration: none;">
+      <img src="/assets/logo.webp" alt="Future Vision Computer Institute" style="height: 46px; width: auto; display: block;">
+    </a>
+    <nav class="fv-nav">
+      <div class="fv-navlinks-pc" data-fv-lifted="1" data-fv-svc="1" style="display: flex; align-items: center; gap: 22px;">
+        <div class="fv-cw">
+          <button class="fv-ctrig">Courses
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="fv-dd" id="fv-dd-main" data-fv-synced="1">
+            <div class="fv-dd-left">
+              <div class="fv-dd-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>
+                Domains
+              </div>
+              <div class="fv-dd-cat active" id="fvcat-dev">Development &amp; Agentic AI <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+              <div class="fv-dd-cat" id="fvcat-ana">Analysis &amp; Accounting <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+              <div class="fv-dd-cat" id="fvcat-des">Designing &amp; Marketing <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+              <div class="fv-dd-cat" id="fvcat-dig">Foundation Programs <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+            <div class="fv-dd-cat" id="fvcat-pro">Professional Courses <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div></div>
+            <div class="fv-dd-right">
+              <div id="fvpanel-dev">
+                <div class="fv-dd-rtitle">Development &amp; Agentic AI</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/python-foundation/"><span>Python Foundations Program</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/professionalpythondeveloper/"><span>Professional Python Developer</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/pythonagentic-ai/"><span>Advanced Certificate in Python &amp; Agentic AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/frontend-development/"><span>Frontend Development, MERN &amp; AI UI/UX</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/c-programming/"><span>C Programming Course</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/cpp-programming/"><span>C++ Programming Course</span></a></div>
+              </div>
+              <div id="fvpanel-ana" style="display: none;">
+                <div class="fv-dd-rtitle">Analysis &amp; Accounting</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/excel-powerbi/"><span>Advanced Excel &amp; Power BI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/business-analytics/"><span>Business Analytics Course</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/data-analytics/"><span>Advanced Data Analytics</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/financial-modelling-analytics/"><span>Financial Modelling &amp; Analytics</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/data-science/"><span>Advanced Certificate in Data Science &amp; Agentic AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/advanced-computer-accounting/"><span>Advanced Computer Accounting with GST &amp; Zoho Books</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/business-finance-accounting/"><span>Professional Business Finance &amp; Accounting</span></a></div>
+              </div>
+              <div id="fvpanel-des" style="display: none;">
+                <div class="fv-dd-rtitle">Designing &amp; Marketing</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/graphic-designing/"><span>Advanced Graphic Designing with Gen AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/digital-marketing-seo/"><span>Digital Marketing with Strategies &amp; Business Automation</span></a><a class="fv-dd-course" href="#"><span>Advanced Certificate in Digital Design &amp; Marketing with Gen AI</span></a></div>
+              </div>
+              <div id="fvpanel-dig" style="display: none;">
+                <div class="fv-dd-rtitle">Foundation Programs</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/computer-basics-genai/"><span>Computer Basics &amp; Gen AI Foundation</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/professional-office-genai/"><span>Professional Office &amp; Generative AI Essentials</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/graphic-designing/"><span>Basic Graphic Designing Course</span></a></div><a class="fv-dd-course" href="https://futurevisioncomputers.com/tally-prime-gst/">
+            </a></div><a class="fv-dd-course" href="https://futurevisioncomputers.com/tally-prime-gst/">
+          </a><div id="fvpanel-pro" style="display: none;">
+                <div class="fv-dd-rtitle">Professional Courses</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/data-analytics/"><span>Advanced Data Analytics</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/data-science/"><span>Advanced Certificate in Data Science &amp; Agentic AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/pythonagentic-ai/"><span>Advanced Certificate in Python &amp; Agentic AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/digital-marketing-seo/"><span>Digital Marketing with Strategies &amp; Business Automation</span></a><a class="fv-dd-course" href="#"><span>Advanced Certificate in Digital Design &amp; Marketing with Gen AI</span></a></div>
+              </div></div><a class="fv-dd-course" href="https://futurevisioncomputers.com/tally-prime-gst/">
+        </a></div><a class="fv-dd-course" href="https://futurevisioncomputers.com/tally-prime-gst/">
+        </a>
+        
+        
+        
+        
+      </div>
+      <a href="https://futurevisioncomputers.com/#why" class="fv-navlink">Why us</a><a href="https://futurevisioncomputers.com/#reviews" class="fv-navlink">Reviews</a><a href="https://futurevisioncomputers.com/#centers" class="fv-navlink">Centres</a><a href="/blog/" class="fv-navlink">The Feed</a><a href="https://futurevisioncomputers.com/services/" class="fv-navlink">Services</a><a href="tel:+919825771678" class="fv-phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.24 1z"></path></svg>
+        <span class="fv-phone-lbl">9825771678</span>
+      </a>
+      <a href="/#enquiry" class="fv-enrol">Enrol Now</a>
+    </div></nav>
+  </div>
+  </header>
+
+<main class="fv-page fv-blog">
+
+<section class="fv-hero">
+  <div class="fv-in">
+    <nav class="fv-crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/category/python-ai/">Python &amp; AI</a></li>
+        <li aria-current="page">What an AI Forward Deployed Engineer does day to day</li>
+      </ol>
+    </nav>
+    <a class="fv-chip" href="/blog/category/python-ai/">Python &amp; AI</a>
+    <h1>What an AI Forward Deployed Engineer does day to day</h1>
+    <p class="fv-dek">From shadowing client teams in the morning to shipping evaluated FastAPI and agent workflows by week&rsquo;s end, here&rsquo;s what an AI Forward Deployed Engineer actually does on the job.</p>
+    <div class="fv-byline">
+      <span><span class="fv-avatar" aria-hidden="true">FV</span> <a href="https://www.linkedin.com/company/future-vision-computer-institute-surat/" rel="noopener" style="color:inherit">Future Vision Computers</a></span>
+      <span class="fv-dot" aria-hidden="true"></span>
+      <span>Updated 17 December 2026</span>
+      <span class="fv-dot" aria-hidden="true"></span>
+      <span>6 min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="fv-post">
+  <div class="fv-post-grid">
+
+    <aside class="fv-aside">
+      <details class="fv-toc" id="fvToc" open>
+        <summary>In this article</summary>
+        <ol>
+          <li><a href="#answer">The short answer</a></li>
+          <li><a href="#client-discovery">Morning discovery: shadowing users and auditing messy data</a></li>
+          <li><a href="#building-integrations">Midday build: APIs, SQL bridges, and effective agent loops</a></li>
+          <li><a href="#evals-and-rollout">Afternoon hardening: evals, human review, and production rollout</a></li>
+          <li><a href="#where-fde-routine-falls-short">Where the day-to-day FDE routine falls short</a></li>
+          <li><a href="#practise-fde-workflow">How students can practise the FDE workflow</a></li>
+          <li><a href="#faq">AI Forward Deployed Engineer day to day: frequently asked questions</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </details>
+
+      <div class="fv-side-card">
+        <span class="fv-eyebrow">Learn it in Surat</span>
+        <h3>Python &amp; Agentic AI Course</h3>
+        <p>11-month hands-on program in Surat covering Python, SQL, FastAPI, RAG, LangGraph, and MCP across 30+ projects.</p>
+        <a class="fv-btn" href="/pythonagentic-ai/">See the course</a>
+      </div>
+    </aside>
+
+    <article class="fv-prose">
+
+<div class="fv-answer" id="answer">
+  <p><strong>Short answer.</strong> Day to day, an <strong>AI Forward Deployed Engineer (FDE)</strong> embeds with a client team to turn raw business workflows into tested, live AI software. Their schedule splits across shadowing users, auditing SQL databases and messy files, writing Python and FastAPI integrations, building evaluation suites, and shipping guarded workflows to production. Every failure pattern discovered on site also feeds back to improve the core platform.</p>
+  <p>Unlike pure product engineers, an FDE owns the whole path from client problem to working system.</p>
+</div>
+
+<p>When students visit our Citylight, Vesu, or Pal centres in Surat, many imagine an AI engineer spends eight hours tweaking prompts or training neural nets from scratch. Picture instead a Tuesday morning inside a textile dispatch office near Ring Road or a mid-sized logistics firm near Pal. Before touching any AI model, the engineer sits beside an operations clerk watching how purchase orders, PDFs, and SQL tables actually move from desk to desk.</p>
+
+<figure class="fv-fig">
+  <img src="/assets/blog/ai-forward-deployed-engineer-day-to-day-lifecycle.svg" alt="Four-stage day-to-day workflow of an AI Forward Deployed Engineer: 1. Client discovery and data audit, 2. Python, FastAPI and agent integration, 3. Automated and human eval checks, 4. Production rollout and core product feedback." width="640" height="330" loading="lazy" decoding="async">
+  <figcaption>A Forward Deployed Engineer cycles continuously through discovery, integration coding, evaluation, and production feedback.</figcaption>
+</figure>
+
+<h2 id="client-discovery">Morning discovery: shadowing users and auditing messy data</h2>
+<p>Most client engagements begin with discovery rather than an editor window. Because a <a href="https://en.wikipedia.org/wiki/Forward_deployed_engineer" rel="noopener">Forward Deployed Engineer</a> embeds closely with customers to adapt software to local workflows, the first job is translating vague requests into clear technical boundaries.</p>
+
+<p>A manager might ask for an &ldquo;AI assistant for customer support.&rdquo; After an hour of shadowing staff, the FDE often finds the real bottleneck is scattered invoice PDFs, slow ERP lookups, or unclear approval rules.</p>
+
+<p>Before proposing architecture, an FDE inspects schema quality, database permissions, latency limits, and failure costs. Writing down what &ldquo;correct&rdquo; looks like on twenty real tickets saves weeks of wasted coding later.</p>
+
+<h2 id="building-integrations">Midday build: APIs, SQL bridges, and effective agent loops</h2>
+<p>Once the workflow is clear, the FDE switches into rapid full-stack engineering. The goal is to build the simplest system that works reliably rather than forcing autonomous loops everywhere.</p>
+
+<p>Guidance from <a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic</a> highlights a key distinction between fixed <strong>workflows</strong> and autonomous <strong>agents</strong>. Workflows run LLMs and tools through predefined Python paths, while agents let the model pick its own tool steps dynamically. Day to day, an FDE decides where strict code belongs and where dynamic reasoning earns its keep.</p>
+
+<p>For backend glue, many Python teams rely on <a href="https://fastapi.tiangolo.com/" rel="noopener">FastAPI</a>, a high-performance web framework built on standard Python type hints with automatic API docs and data validation. Typed endpoints, clean SQL queries, retrieval pipelines, and Model Context Protocol (MCP) connectors keep the AI grounded in live company records.</p>
+
+<div class="fv-tw">
+  <table>
+    <thead>
+      <tr><th>Daily activity</th><th>Core product engineer</th><th>AI Forward Deployed Engineer</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Requirement source</strong></td><td>Internal product roadmap and sprint tickets</td><td>Live user shadowing and client data discovery</td></tr>
+      <tr><td><strong>Core coding work</strong></td><td>Shared platform features used by many accounts</td><td>Custom FastAPI bridges, SQL queries, RAG, and MCP tools</td></tr>
+      <tr><td><strong>Testing habit</strong></td><td>Unit and integration tests on stable inputs</td><td>Task-level agent evals, transcript grading, and edge cases</td></tr>
+      <tr><td><strong>Success metric</strong></td><td>Clean releases and platform uptime</td><td>Verified client adoption and measurable task accuracy</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="fv-hint">Swipe the table sideways to see everything &rarr;</p>
+
+<h2 id="evals-and-rollout">Afternoon hardening: evals, human review, and production rollout</h2>
+<p>Getting a prototype to look clever on three hand-picked examples takes an afternoon. Making it safe for fifty staff members to trust every morning is where serious FDE work happens.</p>
+
+<p>As <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" rel="noopener">Anthropic&rsquo;s engineering guide on agent evals</a> explains, teams combine code-based checks, model-based graders, and human calibration across full agent transcripts. Instead of judging only the final sentence, an FDE inspects which tools were called, what parameters passed, and whether permissions held.</p>
+
+<figure class="fv-fig">
+  <img src="/assets/blog/ai-forward-deployed-engineer-day-to-day-evals.svg" alt="How an AI FDE turns messy real client tickets into an evaluation suite using code checks, model graders, and human sign-off before production deployment." width="640" height="320" loading="lazy" decoding="async">
+  <figcaption>An FDE turns real client tickets into repeatable eval tasks before releasing updates to live users.</figcaption>
+</figure>
+
+<p>Rollout also demands defensive engineering. FDEs add human-in-the-loop approval before sensitive updates, log every model call for debugging, and cap token costs. When a client edge case breaks something fundamental, the FDE sends reproducible notes back to the core product team.</p>
+
+<h2 id="where-fde-routine-falls-short">Where the day-to-day FDE routine falls short</h2>
+<p>The variety of Forward Deployed Engineering appeals to builders, yet the daily reality is not effortless. Weigh both sides before aiming exclusively at this track.</p>
+
+<div class="fv-vs">
+  <div class="fv-card">
+    <span class="fv-tag xl">Suits you when</span>
+    <ul>
+      <li>You enjoy talking to non-technical teams and fixing real bottlenecks</li>
+      <li>You like switching between SQL, FastAPI, RAG, and debugging logs</li>
+      <li>You care more about shipped user results than theoretical benchmarks</li>
+      <li>You stay calm when legacy data formats change mid-week</li>
+    </ul>
+  </div>
+  <div class="fv-card">
+    <span class="fv-tag pbi">Frustrates you when</span>
+    <ul>
+      <li>You want quiet, single-codebase sprints with fixed specs every week</li>
+      <li>You prefer pure machine learning research over client integration work</li>
+      <li>You dislike explaining technical limits to busy business managers</li>
+      <li>You avoid messy legacy spreadsheets, PDFs, and permission bugs</li>
+    </ul>
+  </div>
+</div>
+
+<p>Context switching can also wear engineers down. Supporting active client rollouts leaves less time for deep algorithm research, so learners who prefer pure statistical modelling may feel happier on a dedicated <a href="/data-science/">Data Science &amp; Agentic AI</a> path.</p>
+
+<h2 id="practise-fde-workflow">How students can practise the FDE workflow</h2>
+<p>Students in Citylight, Vesu, or Pal do not need an enterprise title to build FDE habits. Practise the same four-step rhythm on small local projects this month.</p>
+
+<ol class="fv-steps">
+  <li><strong>Shadow one real workflow</strong>Pick a real repetitive task, such as sorting college notices or checking GST invoice fields, and write down the exact inputs and failure rules.</li>
+  <li><strong>Build a typed Python and SQL bridge</strong>Store sample records in SQL and expose clean REST endpoints with FastAPI before connecting any language model.</li>
+  <li><strong>Add retrieval or MCP tools carefully</strong>Keep deterministic validation in plain Python and let the model call only scoped read or draft tools.</li>
+  <li><strong>Write an eval checklist and log runs</strong>Test twenty realistic tricky inputs, track accuracy and latency, and require human confirmation before any final write action.</li>
+</ol>
+
+<p>At Future Vision Computer Institute in Surat (Citylight, Vesu, and Pal, teaching since 2006), students build these exact engineering layers step by step. Complete beginners start with our 1.5-month (6-week, 36+ hour) <a href="/python-foundation/">Python Foundations Program</a> to master syntax, files, exceptions, and starter AI scripts. Learners ready for backend integration move into the 4-month (144+ hour) <a href="/professionalpythondeveloper/">Professional Python Developer</a> track. It covers OOP, Advanced SQL, Firebase, Streamlit, Flask, FastAPI, Vibe Coding, MCP, Plugins, Connectors, and AI Agents across 20+ real projects. For the full stack from Python and Machine Learning to Deep Learning, LLMs, RAG, LangChain, LangGraph, MCP, and autonomous systems, students choose the 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a>. That flagship program includes 100+ industry tools and 30+ projects.</p>
+
+<div class="fv-callout">
+  <p><strong>Want to build real FastAPI, MCP, and AI agent projects?</strong>Our 4-month Professional Python Developer track gives you 144+ hands-on hours across backend APIs, SQL, and AI workflows.</p>
+  <a class="fv-go" href="/professionalpythondeveloper/">View course &rarr;</a>
+</div>
+
+<div class="fv-cta">
+  <h3>Not sure which Python or Agentic AI track fits your current level?</h3>
+  <p>Tell us whether you are in school, college, or working in Surat. A mentor at our Citylight, Vesu, or Pal centre will map the right starting batch for you.</p>
+  <a class="fv-btn" href="https://wa.me/919825771678">Talk to a counsellor on WhatsApp</a>
+</div>
+
+<h2 id="faq">AI Forward Deployed Engineer day to day: frequently asked questions</h2>
+<div class="fv-faq">
+  <div>
+    <h3>Does an AI Forward Deployed Engineer write production code every day?</h3>
+    <p>Yes, coding is a core part of the job, though it rarely starts on hour one. An FDE splits time between talking with client users, writing Python, SQL, and FastAPI integrations, building eval suites, and monitoring live workflows.</p>
+  </div>
+  <div>
+    <h3>How much of an AI FDE&rsquo;s week is client meetings versus engineering?</h3>
+    <p>Discovery and check-in meetings usually cluster at the start and end of a sprint when scoping problems or reviewing live results. Most of the middle stretch goes into data mapping, API integrations, prompt or retrieval tuning, and debugging traces.</p>
+  </div>
+  <div>
+    <h3>Why do FDEs spend so much time on evals instead of just prompting?</h3>
+    <p>A prompt that works twice in a chat window often breaks on messy client inputs, missing database fields, or strict compliance rules. Systematic evals across real transcripts prove accuracy before deployment and catch regressions whenever a model or tool changes.</p>
+  </div>
+  <div>
+    <h3>Can a beginner in Surat learn the tools needed for FDE-style AI roles?</h3>
+    <p>Yes, provided you learn in order instead of skipping fundamentals. Start with Python Foundations (1.5 months), build backend APIs, SQL, FastAPI, and MCP in Professional Python Developer (4 months), or complete the 11-month Advanced Certificate in Python &amp; Agentic AI.</p>
+  </div>
+  <div>
+    <h3>What is the difference between a Solutions Architect and an AI FDE?</h3>
+    <p>A Solutions Architect focuses mainly on high-level system design, cloud diagrams, and technical pre-sales guidance. An AI Forward Deployed Engineer goes further by writing, testing, and shipping the actual Python code, data pipelines, and eval harnesses inside the client workflow.</p>
+  </div>
+</div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="fv-sources">
+          <li><a href="https://en.wikipedia.org/wiki/Forward_deployed_engineer" rel="noopener">Wikipedia: Forward-deployed engineer</a></li>
+          <li><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic: Building effective agents</a></li>
+          <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" rel="noopener">Anthropic: Demystifying evals for AI agents</a></li>
+          <li><a href="https://fastapi.tiangolo.com/" rel="noopener">FastAPI: Official documentation</a></li>
+      </ul>
+
+
+    </article>
+  </div>
+</section>
+
+<section class="fv-sec tint">
+  <div class="fv-in">
+    <span class="fv-eyebrow">Which course fits you?</span>
+    <h2>Pick the course that matches your goal</h2>
+    <p class="fv-pickdek">Every course below is taught in-centre in Surat, with AI built in. Look at the details and choose the one that fits where you are today.</p>
+    <div class="fv-ccards">
+      <div class="fv-ccard">
+        <img class="fv-cimg" src="/assets/pythonagenticai.webp" alt="Advanced Certificate in Python &amp; Agentic AI" width="1000" height="1000" loading="lazy" decoding="async">
+        <div class="fv-cbody">
+          <h3>Advanced Certificate in Python &amp; Agentic AI</h3>
+          <div class="fv-cmeta"><span>&#9201; 11 Months</span><span>&#9656; Advanced → Job-ready</span></div>
+          <p>Python to Machine Learning, Generative AI and autonomous Agentic AI systems.</p>
+          <div class="fv-cchips"><span class="fv-cchip">Python</span><span class="fv-cchip">Gen AI</span><span class="fv-cchip">Agentic AI</span></div>
+          <div class="fv-cfoot">
+            <a class="fv-cview" href="/pythonagentic-ai/" target="_blank" rel="noopener">View course &rarr;</a>
+            <div class="fv-cact">
+              <a class="fv-cwa" href="https://wa.me/919825771678?text=Hi%20I%20would%20like%20to%20enquire%20about%20your%20Advanced%20Certificate%20in%20Python%20%26%20Agentic%20AI%20program" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15s-.75.95-.9 1.15-.35.2-.65.05a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.65-2.05c-.15-.3 0-.45.15-.6l.45-.55c.15-.2.2-.3.3-.5s.05-.4 0-.55-.65-1.55-.9-2.15c-.25-.55-.5-.5-.65-.5h-.55a1.05 1.05 0 0 0-.8.35 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.35c.7.3 1.25.5 1.65.6a4 4 0 0 0 1.85.1 3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .15-1.4c-.05-.15-.25-.2-.55-.35zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.85-1.45A10 10 0 1 0 12 2zm0 18.3a8.3 8.3 0 0 1-4.25-1.15l-.3-.2-2.85.85.9-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg></a>
+              <a class="fv-cenq" href="/#enquiry">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fv-ccard">
+        <img class="fv-cimg" src="/assets/python-professional.webp" alt="Professional Python Developer" width="1000" height="1000" loading="lazy" decoding="async">
+        <div class="fv-cbody">
+          <h3>Professional Python Developer</h3>
+          <div class="fv-cmeta"><span>&#9201; 4 Months</span><span>&#9656; Beginner → Job-ready</span></div>
+          <p>Master Python, OOP, Advanced SQL, Flask and AI tools to build real backend applications.</p>
+          <div class="fv-cchips"><span class="fv-cchip">Python</span><span class="fv-cchip">SQL</span><span class="fv-cchip">Flask</span></div>
+          <div class="fv-cfoot">
+            <a class="fv-cview" href="/professionalpythondeveloper/" target="_blank" rel="noopener">View course &rarr;</a>
+            <div class="fv-cact">
+              <a class="fv-cwa" href="https://wa.me/919825771678?text=Hi%20I%20would%20like%20to%20enquire%20about%20your%20Professional%20Python%20Developer%20program" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15s-.75.95-.9 1.15-.35.2-.65.05a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.65-2.05c-.15-.3 0-.45.15-.6l.45-.55c.15-.2.2-.3.3-.5s.05-.4 0-.55-.65-1.55-.9-2.15c-.25-.55-.5-.5-.65-.5h-.55a1.05 1.05 0 0 0-.8.35 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.35c.7.3 1.25.5 1.65.6a4 4 0 0 0 1.85.1 3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .15-1.4c-.05-.15-.25-.2-.55-.35zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.85-1.45A10 10 0 1 0 12 2zm0 18.3a8.3 8.3 0 0 1-4.25-1.15l-.3-.2-2.85.85.9-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg></a>
+              <a class="fv-cenq" href="/#enquiry">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fv-ccard">
+        <img class="fv-cimg" src="/assets/python-foundation-card.webp" alt="Python Foundations Program" width="1000" height="1000" loading="lazy" decoding="async">
+        <div class="fv-cbody">
+          <h3>Python Foundations Program</h3>
+          <div class="fv-cmeta"><span>&#9201; 1.5 Months</span><span>&#9656; Beginner</span></div>
+          <p>Learn Python from zero — syntax, logic, data structures and real problem solving.</p>
+          <div class="fv-cchips"><span class="fv-cchip">Python</span><span class="fv-cchip">Logic</span><span class="fv-cchip">Basics</span></div>
+          <div class="fv-cfoot">
+            <a class="fv-cview" href="/python-foundation/" target="_blank" rel="noopener">View course &rarr;</a>
+            <div class="fv-cact">
+              <a class="fv-cwa" href="https://wa.me/919825771678?text=Hi%20I%20would%20like%20to%20enquire%20about%20your%20Python%20Foundations%20Program%20program" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15s-.75.95-.9 1.15-.35.2-.65.05a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.65-2.05c-.15-.3 0-.45.15-.6l.45-.55c.15-.2.2-.3.3-.5s.05-.4 0-.55-.65-1.55-.9-2.15c-.25-.55-.5-.5-.65-.5h-.55a1.05 1.05 0 0 0-.8.35 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.35c.7.3 1.25.5 1.65.6a4 4 0 0 0 1.85.1 3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .15-1.4c-.05-.15-.25-.2-.55-.35zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.85-1.45A10 10 0 1 0 12 2zm0 18.3a8.3 8.3 0 0 1-4.25-1.15l-.3-.2-2.85.85.9-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg></a>
+              <a class="fv-cenq" href="/#enquiry">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background: rgb(255, 255, 255); border-top: 1px solid var(--c-border); padding: 40px 24px;">
+    <div style="max-width: 1180px; margin: 0px auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+      <div class="fv-ftr-logo" style="display: inline-flex; align-items: center;">
+        <img src="/assets/prerendered/89055029bb97a967.webp" alt="Future Vision Computer Institute" style="height: 40px; width: auto; display: block;">
+      </div>
+      <div class="fv-ftr-copywrap" style="flex: 1 1 0%; text-align: center; font-size: 13px; color: var(--c-muted); min-width: 220px;"><span class="fv-ftr-copy">© 2026 Future Vision Computers</span> <span class="fv-ftr-loc">· CityLight | Vesu | Pal · <a href="/about-future-vision-computer-institute/" style="color: inherit; text-decoration: underline;">About us</a></span></div>
+      <div class="fv-ftr-icons" style="display: flex; gap: 22px; align-items: center; flex-wrap: wrap;">
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <a href="https://www.instagram.com/futurevisioncomputers/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="scp7" style="width: 34px; height: 34px; border-radius: 9px; background: var(--c-tint); border: 1px solid var(--c-border); display: inline-flex; align-items: center; justify-content: center; color: var(--c-primary); flex-shrink: 0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a href="https://www.facebook.com/share/1GVQekSScY/" target="_blank" rel="noopener" aria-label="Facebook" class="scp7" style="width: 34px; height: 34px; border-radius: 9px; background: var(--c-tint); border: 1px solid var(--c-border); display: inline-flex; align-items: center; justify-content: center; color: var(--c-primary); flex-shrink: 0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5.5h-3c-2.2 0-3.8 1.8-3.8 4V11H8v3.5h2.2V22h3.6v-7.5h2.5l.5-3.5h-3V9.5c0-.3.2-.5.7-.5z"></path></svg>
+          </a>
+          <a href="https://in.linkedin.com/company/future-vision-computer-institute-surat" target="_blank" rel="noopener" aria-label="LinkedIn" class="scp7" style="width: 34px; height: 34px; border-radius: 9px; background: var(--c-tint); border: 1px solid var(--c-border); display: inline-flex; align-items: center; justify-content: center; color: var(--c-primary); flex-shrink: 0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5H3.6V20h3.3zM5.25 3.5A1.9 1.9 0 1 0 5.3 7.3a1.9 1.9 0 0 0-.05-3.8zM20.4 20v-6.3c0-3.3-1.8-4.9-4.1-4.9-1.9 0-2.7 1-3.2 1.8V8.5H9.8c.05.9 0 11.5 0 11.5h3.3v-6.4c0-.3 0-.6.1-.8.25-.6.8-1.3 1.8-1.3 1.3 0 1.9 1 1.9 2.5V20z"></path></svg>
+          </a>
+          <a href="https://www.snapchat.com/add/futurevisionsrt?share_id=UizwYL8Ex9Y&amp;locale=en-IN" target="_blank" rel="noopener" aria-label="Snapchat" class="scp7" style="width: 34px; height: 34px; border-radius: 9px; background: var(--c-tint); border: 1px solid var(--c-border); display: inline-flex; align-items: center; justify-content: center; color: var(--c-primary); flex-shrink: 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c2.6 0 4.3 1.9 4.4 4.4.05.85 0 1.65-.05 2.45.2.1.45.15.7.1.3-.05.6-.2.95-.2.55 0 1.05.35 1.05.9 0 .65-.7.9-1.25 1.05-.35.1-.85.2-.95.55-.1.35.15.75.4 1.15.6.95 1.5 1.8 2.65 2.15.35.1.55.25.55.55 0 .65-1.55 1.05-2.1 1.15-.15.3-.05.95-.55 1.05-.35.05-.8-.1-1.35-.1-.5 0-1 .1-1.5.45-.65.45-1.4 1.05-2.85 1.05s-2.2-.6-2.85-1.05c-.5-.35-1-.45-1.5-.45-.55 0-1 .15-1.35.1-.5-.1-.4-.75-.55-1.05-.55-.1-2.1-.5-2.1-1.15 0-.3.2-.45.55-.55 1.15-.35 2.05-1.2 2.65-2.15.25-.4.5-.8.4-1.15-.1-.35-.6-.45-.95-.55C4.7 11.85 4 11.6 4 10.95c0-.55.5-.9 1.05-.9.35 0 .65.15.95.2.25.05.5 0 .7-.1-.05-.8-.1-1.6-.05-2.45C6.7 5.2 8.4 3.3 11 3.3c.18 0 .35-.02.5-.05A1.6 1.6 0 0 1 12 2.2z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<div class="fv-sticky-cta">
+  <span>Need help choosing a course?</span>
+  <a href="https://wa.me/919825771678">WhatsApp us</a>
+</div>
+
+<script>
+(function () {
+  var bar = document.getElementById('fvProgress');
+  var toc = document.getElementById('fvToc');
+  var links = [].slice.call(document.querySelectorAll('.fv-toc a'));
+
+  // the shared header's Enrol button points at #enquiry, which only exists on the home page
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href="#enquiry"]');
+    if (a) { ev.preventDefault(); location.href = '/#enquiry'; }
+  });
+
+  // contents list: open on desktop, collapsed on phone and tablet
+  if (toc && window.matchMedia && !window.matchMedia('(min-width:1024px)').matches) {
+    toc.removeAttribute('open');
+  }
+
+  // reading progress
+  var ticking = false;
+  function paint() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(h.scrollTop / max, 1) : 0) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(paint); }
+  }, { passive: true });
+  paint();
+
+  // highlight the section being read
+  if ('IntersectionObserver' in window && links.length) {
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && map[en.target.id]) {
+          links.forEach(function (a) { a.classList.remove('is-active'); });
+          map[en.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
