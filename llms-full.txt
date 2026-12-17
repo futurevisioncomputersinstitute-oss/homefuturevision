@@ -25,7 +25,7 @@ Branches: Pal, Vesu, Citylight
 - [Professional Business Finance & Accounting](https://futurevisioncomputers.com/business-finance-accounting/): Practical business finance, accounting principles and financial reporting. 4 months, beginner to job-ready. ₹28,000.
 - [Tally Prime with GST](https://futurevisioncomputers.com/tally-prime-gst/): Accounting, billing, inventory, payroll, TDS and GST reporting in Tally Prime. 4 weeks. ₹6,000.
 - [Advanced Graphic Designing with Gen AI](https://futurevisioncomputers.com/graphic-designing/): Adobe, Canva, Figma and Claude AI for designing faster and building a career-ready portfolio. 4-9 months, beginner to advanced, ends in placement support. From ₹21,600.
-- [Digital Marketing with Strategies & Business Automation](https://futurevisioncomputers.com/digital-marketing-seo/): Full-funnel digital marketing, growth strategy and business automation, covering SEO, paid ads and automation tooling. 4 months, advanced, ends in placement support. ₹28,000.
+- [Digital Marketing with Strategies & Business Automation](https://futurevisioncomputers.com/digital-marketing-seo/): AI-first growth marketing, AI video editing, Shopify & AI-built websites via GitHub, SEO/AEO/ORM, Meta & Google Ads, GTM/GA4, custom MCP building and Cloud-hosted zero-code apps. 6 months, advanced, ends in placement support. ₹52,000.
 - [Computer Basics & Gen AI Foundation](https://futurevisioncomputers.com/computer-basics-genai/): Computer fundamentals plus a hands-on introduction to generative AI tools. 1.5 months, beginner. ₹6,000.
 - [Professional Office & Generative AI Essentials](https://futurevisioncomputers.com/professional-office-genai/): MS Office and everyday generative AI tools for the modern workplace. 2 months, beginner. ₹7,200.
 
@@ -290,12 +290,13 @@ Advanced Graphic Designing with Gen AI is the single graphic design course, cove
 - **Module 15: 20+ AI Designing Tools** — Adobe Firefly, Media.io, AutoDraw, Let’s Enhance, PicWish and 20+ more AI tools woven through the course to design, enhance and produce work faster.
 
 ### Digital Marketing with Strategies & Business Automation (https://futurevisioncomputers.com/digital-marketing-seo/)
-- **Module 01: Digital Marketing Foundations with AI** — The core skills every marketer must own, supercharged with AI.
-- **Module 02: Social Media & Creative Design** — Build brands people follow — and design that stops the scroll.
-- **Module 03: Paid Advertising — Google & Meta** — Turn ad budgets into predictable, trackable revenue.
-- **Module 04: Website Designing & SEO** — Build sites that look great and rank on page one.
-- **Module 05: Agentic AI & Business Automation** — Build AI systems that sell and follow up 24/7.
-- **Module 06: Analytics, Freelancing & Career** — Prove your impact and turn skills into income.
+- **Module 01: AI Content Systems, Video Editing & Social Growth** — Build automated content engines and AI-edited videos that convert.
+- **Module 02: AI-First Strategy, Research & Brand Positioning** — Think like a growth strategist with custom-trained AI specialists.
+- **Module 03: AI-Built Display Websites, Shopify & GitHub Cloud Deploy** — Launch AI-built business sites and Shopify stores — zero manual coding.
+- **Module 04: Search Dominance — SEO, E-Com SEO, AEO & ORM** — Rank across Google Search, Maps, Marketplaces & AI Answer Engines.
+- **Module 05: Performance Marketing — Meta, Google & Demand Gen** — Turn ad budgets into predictable revenue with AI-assisted media workflows.
+- **Module 06: Analytics, GTM, GA4 & AI Reporting Agents (MCP)** — Track every conversion cleanly and automate weekly client reporting.
+- **Module 07: Agentic AI, MCP Building, Skills, Plugins & Cloud Apps** — Build custom MCP servers, autonomous agents & live Cloud web apps — zero hardcoding.
 
 ### Computer Basics & Gen AI Foundation (https://futurevisioncomputers.com/computer-basics-genai/)
 - **Module 01: MS Word 365** — Create professional documents and draft faster with AI writing tools built in.
