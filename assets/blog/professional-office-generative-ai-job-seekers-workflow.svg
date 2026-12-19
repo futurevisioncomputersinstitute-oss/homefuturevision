@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Basic Computer Literacy vs Modern Office and Generative AI Workflows</title>
+  <desc>Two-column diagram comparing old computer basics (manual typing, simple SUM formulas, static slides) against modern job-ready Office and Generative AI workflows (Word with AI drafting, Excel XLOOKUP and Pivot Tables, PowerPoint storytelling, and Gemini or Google AI Studio with human review).</desc>
+  <rect width="640" height="340" rx="14" fill="#f8fafc"/>
+
+  <!-- Left panel: Old Computer Basics -->
+  <rect x="20" y="20" width="286" height="300" rx="12" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="1.5"/>
+  <rect x="36" y="36" width="154" height="24" rx="12" fill="#2a5fa0"/>
+  <text x="113" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">OLD COMPUTER BASICS</text>
+  <text x="36" y="84" font-size="15" font-weight="700" fill="#0f2747">Manual button-by-button work</text>
+
+  <rect x="36" y="102" width="254" height="44" rx="8" fill="#ffffff"/>
+  <text x="48" y="121" font-size="12" font-weight="700" fill="#0f2747">1. Typing &amp; basic Word</text>
+  <text x="48" y="137" font-size="11" fill="#475569">Manual drafting from a blank page</text>
+
+  <rect x="36" y="156" width="254" height="44" rx="8" fill="#ffffff"/>
+  <text x="48" y="175" font-size="12" font-weight="700" fill="#0f2747">2. Simple SUM &amp; formatting</text>
+  <text x="48" y="191" font-size="11" fill="#475569">Slow manual lookups across sheets</text>
+
+  <rect x="36" y="210" width="254" height="44" rx="8" fill="#ffffff"/>
+  <text x="48" y="229" font-size="12" font-weight="700" fill="#0f2747">3. Slide templates only</text>
+  <text x="48" y="245" font-size="11" fill="#475569">Text-heavy decks without clear flow</text>
+
+  <rect x="36" y="264" width="254" height="40" rx="8" fill="#fdf3d4"/>
+  <text x="48" y="288" font-size="11" font-weight="600" fill="#6b4f00">No structured AI review or prompt habits</text>
+
+  <!-- Right panel: Modern Office + Gen AI -->
+  <rect x="334" y="20" width="286" height="300" rx="12" fill="#e3f4ec" stroke="#128263" stroke-width="1.5"/>
+  <rect x="350" y="36" width="182" height="24" rx="12" fill="#128263"/>
+  <text x="441" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">OFFICE + GENERATIVE AI</text>
+  <text x="350" y="84" font-size="15" font-weight="700" fill="#0f2747">Job-ready productivity stack</text>
+
+  <rect x="350" y="102" width="254" height="44" rx="8" fill="#ffffff"/>
+  <text x="362" y="121" font-size="12" font-weight="700" fill="#0f2747">1. Word 365 + AI drafting</text>
+  <text x="362" y="137" font-size="11" fill="#475569">Faster letters, resumes &amp; proofreading</text>
+
+  <rect x="350" y="156" width="254" height="44" rx="8" fill="#ffffff"/>
+  <text x="362" y="175" font-size="12" font-weight="700" fill="#0f2747">2. Excel XLOOKUP &amp; Pivots</text>
+  <text x="362" y="191" font-size="11" fill="#475569">IFERROR, slicers &amp; clean dashboards</text>
+
+  <rect x="350" y="210" width="254" height="44" rx="8" fill="#ffffff"/>
+  <text x="362" y="229" font-size="12" font-weight="700" fill="#0f2747">3. PowerPoint storytelling</text>
+  <text x="362" y="245" font-size="11" fill="#475569">Clear visuals, charts &amp; clean layouts</text>
+
+  <rect x="350" y="264" width="254" height="40" rx="8" fill="#128263"/>
+  <text x="362" y="288" font-size="11" font-weight="700" fill="#ffffff">4. Gemini &amp; AI Studio + human check</text>
+</svg>

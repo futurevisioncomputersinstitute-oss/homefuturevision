@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Four-stage Office and Generative AI workflow for job seekers</title>
+  <desc>A four-step horizontal process showing how job seekers combine MS Office and Generative AI: Step 1 Define task and data in Word or Excel, Step 2 Draft or structure with Gemini and AI Studio prompts, Step 3 Build formulas with XLOOKUP and Pivot Tables, and Step 4 Verify facts and polish final slides or emails.</desc>
+  <rect width="640" height="310" rx="14" fill="#f8fafc"/>
+  <text x="24" y="38" font-size="16" font-weight="700" fill="#0f2747">How Office tools and Generative AI work together on one task</text>
+  <text x="24" y="58" font-size="12" fill="#475569">Keep numbers and final sign-off in Office; use AI for structure, first drafts, and checks.</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="80" width="136" height="170" rx="10" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="1.5"/>
+  <circle cx="48" cy="106" r="13" fill="#2a5fa0"/>
+  <text x="48" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="36" y="138" font-size="13" font-weight="700" fill="#0f2747">Define goal</text>
+  <text x="36" y="158" font-size="11" fill="#334155">Gather raw sheet,</text>
+  <text x="36" y="174" font-size="11" fill="#334155">email brief, or</text>
+  <text x="36" y="190" font-size="11" fill="#334155">report headings</text>
+  <rect x="36" y="210" width="112" height="26" rx="6" fill="#ffffff"/>
+  <text x="92" y="227" text-anchor="middle" font-size="10" font-weight="700" fill="#2a5fa0">Word / Email</text>
+
+  <!-- Step 2 -->
+  <rect x="176" y="80" width="136" height="170" rx="10" fill="#e3f4ec" stroke="#128263" stroke-width="1.5"/>
+  <circle cx="200" cy="106" r="13" fill="#128263"/>
+  <text x="200" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="188" y="138" font-size="13" font-weight="700" fill="#0f2747">Prompt clearly</text>
+  <text x="188" y="158" font-size="11" fill="#334155">Use role, format,</text>
+  <text x="188" y="174" font-size="11" fill="#334155">and few-shot</text>
+  <text x="188" y="190" font-size="11" fill="#334155">examples</text>
+  <rect x="188" y="210" width="112" height="26" rx="6" fill="#ffffff"/>
+  <text x="244" y="227" text-anchor="middle" font-size="10" font-weight="700" fill="#128263">Gemini / AI Studio</text>
+
+  <!-- Step 3 -->
+  <rect x="328" y="80" width="136" height="170" rx="10" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="1.5"/>
+  <circle cx="352" cy="106" r="13" fill="#2a5fa0"/>
+  <text x="352" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <text x="340" y="138" font-size="13" font-weight="700" fill="#0f2747">Verify &amp; model</text>
+  <text x="340" y="158" font-size="11" fill="#334155">Run XLOOKUP,</text>
+  <text x="340" y="174" font-size="11" fill="#334155">IFERROR, and</text>
+  <text x="340" y="190" font-size="11" fill="#334155">Pivot Tables</text>
+  <rect x="340" y="210" width="112" height="26" rx="6" fill="#ffffff"/>
+  <text x="396" y="227" text-anchor="middle" font-size="10" font-weight="700" fill="#2a5fa0">Excel 365</text>
+
+  <!-- Step 4 -->
+  <rect x="480" y="80" width="136" height="170" rx="10" fill="#fdf3d4" stroke="#b48308" stroke-width="1.5"/>
+  <circle cx="504" cy="106" r="13" fill="#b48308"/>
+  <text x="504" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4</text>
+  <text x="492" y="138" font-size="13" font-weight="700" fill="#0f2747">Check &amp; ship</text>
+  <text x="492" y="158" font-size="11" fill="#334155">Fact-check AI text,</text>
+  <text x="492" y="174" font-size="11" fill="#334155">format slides, and</text>
+  <text x="492" y="190" font-size="11" fill="#334155">send cleanly</text>
+  <rect x="492" y="210" width="112" height="26" rx="6" fill="#ffffff"/>
+  <text x="548" y="227" text-anchor="middle" font-size="10" font-weight="700" fill="#8a6200">PowerPoint / Send</text>
+
+  <!-- Footer bar -->
+  <rect x="24" y="266" width="592" height="28" rx="8" fill="#e3f4ec"/>
+  <text x="320" y="284" text-anchor="middle" font-size="11" font-weight="600" fill="#0f2747">Rule of thumb: Never paste confidential client data or unverified AI numbers straight into a final report.</text>
+</svg>
