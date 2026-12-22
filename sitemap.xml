@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -206,7 +206,7 @@
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/category/python-ai/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -233,6 +233,12 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://futurevisioncomputers.com/blog/agentic-ai-python-foundations-how-beginners-transition-into-ai-automation-roles/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/illustrator-canva-how-graphic-designers-build-a-portfolio-in-90-days-20261219/</loc>
