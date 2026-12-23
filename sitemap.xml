@@ -194,7 +194,7 @@
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -230,9 +230,15 @@
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/category/computer-basics/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://futurevisioncomputers.com/blog/computer-courses-after-12th-in-surat-skills-that-lead-to-real-office-tech-jobs-20261222/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://futurevisioncomputers.com/blog/agentic-ai-python-foundations-how-beginners-transition-into-ai-automation-roles/</loc>
