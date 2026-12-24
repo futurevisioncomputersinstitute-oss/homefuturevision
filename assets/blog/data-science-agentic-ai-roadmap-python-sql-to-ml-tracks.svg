@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Three study tracks compared by duration and depth</title>
+  <desc>Horizontal comparison bars showing Business Analytics at 3 months for Excel, SQL and Power BI, Advanced Data Analytics at 6 months adding Python, R and Statistics, and Data Science and Agentic AI at 11 months adding Machine Learning, Deep Learning, NLP and autonomous AI agents.</desc>
+
+  <rect x="16" y="18" width="608" height="274" rx="18" fill="#f4f8fd" stroke="#dde6f2"/>
+
+  <!-- Track 1 -->
+  <text x="38" y="56" font-size="16" font-weight="800" fill="#0f2747">Business Analytics</text>
+  <text x="38" y="76" font-size="13" fill="#44546b">Excel + SQL + Power BI + AI workflows</text>
+  <rect x="38" y="88" width="180" height="26" rx="8" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="2"/>
+  <text x="128" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#2a5fa0">3 Months (90+ hrs)</text>
+
+  <!-- Track 2 -->
+  <text x="38" y="146" font-size="16" font-weight="800" fill="#0f2747">Advanced Data Analytics</text>
+  <text x="38" y="166" font-size="13" fill="#44546b">Adds Python, Pandas, R, Statistics &amp; Agentic AI</text>
+  <rect x="38" y="178" width="330" height="26" rx="8" fill="#fdf3d4" stroke="#c98f00" stroke-width="2"/>
+  <text x="203" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#9a6b00">6 Months (90+ hrs, 14 modules)</text>
+
+  <!-- Track 3 -->
+  <text x="38" y="234" font-size="16" font-weight="800" fill="#0f2747">Data Science &amp; Agentic AI</text>
+  <text x="38" y="254" font-size="13" fill="#44546b">Adds Machine Learning, Deep Learning, NLP &amp; MCP Capstones</text>
+  <rect x="38" y="264" width="554" height="20" rx="8" fill="#e3f4ec" stroke="#128263" stroke-width="2"/>
+  <text x="315" y="279" text-anchor="middle" font-size="12" font-weight="800" fill="#128263">11 Months (200+ hrs, 14 modules, 25+ projects)</text>
+</svg>
