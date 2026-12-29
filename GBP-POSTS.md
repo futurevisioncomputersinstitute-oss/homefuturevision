@@ -79,7 +79,7 @@ Only the last one is a career program. The first two make the work you already
 do faster. Anyone telling you a six-week AI course leads to a job is selling
 you something.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/ai-course-surat/`
+**Button:** Learn more → `https://futurevisioncomputers.com/ai-course-surat/?utm_source=gbp&utm_medium=post&utm_campaign=week_01_ai_courses`
 **Photo:** a class in progress, screens visible
 
 ---
@@ -96,7 +96,7 @@ Social posts fast, no design background → Canva.
 You do not need all three on day one. Most paid design work in Surat needs
 Illustrator more than beginners expect.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/graphic-design-courses/`
+**Button:** Learn more → `https://futurevisioncomputers.com/graphic-design-courses/?utm_source=gbp&utm_medium=post&utm_campaign=week_02_graphic_design`
 **Photo:** student work on screen — a real logo or poster
 
 ---
@@ -112,7 +112,7 @@ assistant roles, and anyone whose employer has just moved to Tally.
 You do not need accounting background. You do need to be comfortable using a
 computer.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/tally-prime-gst/`
+**Button:** Learn more → `https://futurevisioncomputers.com/tally-prime-gst/?utm_source=gbp&utm_medium=post&utm_campaign=week_03_tally_gst`
 **Photo:** Tally on screen mid-entry
 
 ---
@@ -128,7 +128,7 @@ through. That is why our courses end in project work rather than an exam.
 Treat any certificate — ours included — as proof you turned up, not proof you
 can do the work.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/services/`
+**Button:** Learn more → `https://futurevisioncomputers.com/services/?utm_source=gbp&utm_medium=post&utm_campaign=week_04_projects`
 **Photo:** a student presenting work, or a portfolio page
 
 ---
@@ -144,23 +144,23 @@ together — which is Excel work.
 Advanced Excel & Power BI runs 2 months and teaches them in that order,
 deliberately.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/excel-powerbi/`
+**Button:** Learn more → `https://futurevisioncomputers.com/excel-powerbi/?utm_source=gbp&utm_medium=post&utm_campaign=week_05_excel_powerbi`
 **Photo:** a dashboard on screen beside its source sheet
 
 ---
 
-## Week 6 — Web development here means Python
+## Week 6 — Web development: Python backend or MERN frontend
 
-Our web development teaching is the Professional Python Developer course:
-4 months of Flask, Django, SQL, REST APIs and deployment.
+Our backend web track is the Professional Python Developer course:
+4 months of OOP, SQL, Flask, FastAPI, REST APIs and deployment.
 
-That is backend work. You learn enough HTML and CSS to build working pages,
-but the weight is on the server side.
+Prefer visual front-end and full-stack JavaScript? Our Frontend Development,
+MERN & AI UI/UX course runs 4 months (16 weeks) covering HTML5, CSS3,
+JavaScript, React.js, Node.js, MongoDB and Figma.
 
-If you want visual front-end work in React, we do not teach that, and we would
-rather say so than take your fee.
+Two focused paths — pick the stack that matches the work you want to build.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/web-development-course-surat/`
+**Button:** Learn more → `https://futurevisioncomputers.com/web-development-course-surat/?utm_source=gbp&utm_medium=post&utm_campaign=week_06_web_dev`
 **Photo:** code on screen, terminal visible
 
 ---
@@ -189,7 +189,7 @@ Our video editing teaching covers the software, then the judgement — pacing,
 what a cut does to a viewer, when a shot has outstayed its welcome. Software
 you can learn from videos. Judgement takes feedback on your own work.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/video-editing-course-surat/`
+**Button:** Learn more → `https://futurevisioncomputers.com/video-editing-course-surat/?utm_source=gbp&utm_medium=post&utm_campaign=week_08_video_editing`
 **Photo:** a timeline on screen mid-edit
 
 ---
@@ -204,7 +204,7 @@ who benefit most from our AI courses are the ones who already hit the limits
 of poking around alone: they need output reliable enough for work, or need to
 know when the answer is wrong.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/ai-course-surat/`
+**Button:** Learn more → `https://futurevisioncomputers.com/ai-course-surat/?utm_source=gbp&utm_medium=post&utm_campaign=week_09_free_ai`
 **Photo:** an AI tool open on a classroom screen
 
 ---
@@ -220,7 +220,7 @@ sounds — beginners who see working code early keep going.
 It leads into the 4-month developer course or the 11-month AI certificate, but
 plenty of people stop here and use it to automate their own work.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/python-foundation/`
+**Button:** Learn more → `https://futurevisioncomputers.com/python-foundation/?utm_source=gbp&utm_medium=post&utm_campaign=week_10_python_foundations`
 **Photo:** a beginner's first working script on screen
 
 ---
@@ -236,7 +236,7 @@ print shops, but Illustrator is what employers ask for.
 
 A course list that never changes is not a sign of stability.
 
-**Button:** Learn more → `https://futurevisioncomputers.com/about-future-vision-computer-institute/`
+**Button:** Learn more → `https://futurevisioncomputers.com/about-future-vision-computer-institute/?utm_source=gbp&utm_medium=post&utm_campaign=week_11_20_years`
 **Photo:** the institute, or a long-running class
 
 ---

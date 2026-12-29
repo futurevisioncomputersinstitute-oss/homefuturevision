@@ -748,4 +748,107 @@
       setInterval(tick, 2000);
     }
   }, 200);
+
+  if (!window.__fvTrackInit) {
+    (function (w, d) {
+      window.__fvTrackInit = true;
+      var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+      var S_KEY = 'fv_attrib';
+      var L_KEY = 'fv_attrib_last';
+      var TTL_MS = 30 * 24 * 60 * 60 * 1000;
+      function rS(s, k) { try { var v = s.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+      function wS(s, k, v) { try { s.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      function cap() {
+        var params = new URLSearchParams(w.location.search || '');
+        var fresh = {}, has = false;
+        for (var i = 0; i < KEYS.length; i++) {
+          var v = params.get(KEYS[i]);
+          if (v) { fresh[KEYS[i]] = v; has = true; }
+        }
+        var now = Date.now();
+        if (has) {
+          fresh.landing_page = w.location.pathname + w.location.search;
+          fresh.referrer = d.referrer || '';
+          fresh.ts = now;
+          wS(w.sessionStorage, S_KEY, fresh);
+          wS(w.localStorage, L_KEY, fresh);
+          return fresh;
+        }
+        var sess = rS(w.sessionStorage, S_KEY);
+        if (sess) return sess;
+        var last = rS(w.localStorage, L_KEY);
+        if (last && last.ts && (now - last.ts) < TTL_MS) { wS(w.sessionStorage, S_KEY, last); return last; }
+        var base = { landing_page: w.location.pathname + w.location.search, referrer: d.referrer || '', ts: now };
+        wS(w.sessionStorage, S_KEY, base);
+        return base;
+      }
+      var attrib = cap();
+      function evTrack(name, params) {
+        try {
+          if (typeof w.gtag === 'function') w.gtag('event', name, params || {});
+          else { w.dataLayer = w.dataLayer || []; w.dataLayer.push(['event', name, params || {}]); }
+        } catch (e) {}
+      }
+      function addAttr(body, a) {
+        if (!body) return body;
+        var m = {
+          utm_source: a.utm_source || '', utm_medium: a.utm_medium || '', utm_campaign: a.utm_campaign || '',
+          utm_term: a.utm_term || '', utm_content: a.utm_content || '', gclid: a.gclid || '',
+          fbclid: a.fbclid || '', landing_page: a.landing_page || '', referrer: a.referrer || '', page_url: w.location.href
+        };
+        if (typeof URLSearchParams !== 'undefined' && body instanceof URLSearchParams) {
+          Object.keys(m).forEach(function (k) { if (m[k] && !body.has(k)) body.set(k, m[k]); });
+          return body;
+        }
+        if (typeof FormData !== 'undefined' && body instanceof FormData) {
+          Object.keys(m).forEach(function (k) { if (m[k] && !body.has(k)) body.append(k, m[k]); });
+          return body;
+        }
+        if (typeof body === 'string' && body.indexOf('=') > -1 && body.trim().charAt(0) !== '{') {
+          var p = new URLSearchParams(body);
+          Object.keys(m).forEach(function (k) { if (m[k] && !p.has(k)) p.set(k, m[k]); });
+          return p.toString();
+        }
+        return body;
+      }
+      if (w.fetch && !w.__fvFetchTracked) {
+        w.__fvFetchTracked = true;
+        var origFetch = w.fetch;
+        w.fetch = function (input, init) {
+          try {
+            var u = typeof input === 'string' ? input : (input && input.url);
+            if (u && u.indexOf('script.google.com/macros') > -1) {
+              var latest = cap();
+              if (init && init.body) init.body = addAttr(init.body, latest);
+              var meta = {
+                page_path: w.location.pathname,
+                utm_source: latest.utm_source || '(direct)',
+                utm_medium: latest.utm_medium || '(none)',
+                utm_campaign: latest.utm_campaign || ''
+              };
+              if (init && init.body instanceof URLSearchParams) {
+                if (init.body.get('course')) meta.course = init.body.get('course');
+                if (init.body.get('city')) meta.city = init.body.get('city');
+              }
+              evTrack('generate_lead', meta);
+            }
+          } catch (e) {}
+          return origFetch.apply(this, arguments);
+        };
+      }
+      d.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        var txt = (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+        if (href.indexOf('wa.me') > -1 || href.indexOf('whatsapp.com') > -1) {
+          evTrack('whatsapp_click', { link_url: href, link_text: txt, page_path: w.location.pathname, utm_source: attrib.utm_source || '(direct)', utm_campaign: attrib.utm_campaign || '' });
+        } else if (href.indexOf('tel:') === 0) {
+          evTrack('phone_click', { phone_number: href.replace('tel:', ''), page_path: w.location.pathname, utm_source: attrib.utm_source || '(direct)' });
+        } else if (href === '#enquiry' || href === '/#enquiry' || a.classList.contains('fv-enrol') || a.classList.contains('fv-mc') || a.classList.contains('fv-cenq')) {
+          evTrack('enquiry_cta_click', { link_text: txt, page_path: w.location.pathname, utm_source: attrib.utm_source || '(direct)' });
+        }
+      });
+    })(window, document);
+  }
 })();
