@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Study duration and skill scope across commerce analytics tracks</title>
+  <desc>Three horizontal comparison bars showing Advanced Excel and Power BI at 2 months and 90 plus hours, Business Analytics at 3 months and 90 plus hours with SQL added, and Financial Modelling and Analytics at 6 months and 288 hours including valuation and Python.</desc>
+
+  <!-- Row 1 -->
+  <text x="24" y="42" font-size="15" font-weight="800" fill="#0f2747">Advanced Excel &amp; Power BI</text>
+  <text x="616" y="42" text-anchor="end" font-size="13" font-weight="700" fill="#2a5fa0">2 Months · 90+ hrs</text>
+  <rect x="24" y="54" width="592" height="34" rx="10" fill="#eef3fa"/>
+  <rect x="24" y="54" width="198" height="34" rx="10" fill="#e8f0fa" stroke="#2a5fa0" stroke-width="2"/>
+  <text x="123" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#2a5fa0">Excel + Power BI + AI</text>
+
+  <!-- Row 2 -->
+  <text x="24" y="122" font-size="15" font-weight="800" fill="#0f2747">Business Analytics Course</text>
+  <text x="616" y="122" text-anchor="end" font-size="13" font-weight="700" fill="#9a6b00">3 Months · 90+ hrs</text>
+  <rect x="24" y="134" width="592" height="34" rx="10" fill="#eef3fa"/>
+  <rect x="24" y="134" width="296" height="34" rx="10" fill="#fdf3d4" stroke="#c98f00" stroke-width="2"/>
+  <text x="172" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#9a6b00">Excel + SQL + Power BI + EDA</text>
+
+  <!-- Row 3 -->
+  <text x="24" y="202" font-size="15" font-weight="800" fill="#0f2747">Financial Modelling &amp; Analytics</text>
+  <text x="616" y="202" text-anchor="end" font-size="13" font-weight="700" fill="#128263">6 Months · 288 hrs</text>
+  <rect x="24" y="214" width="592" height="34" rx="10" fill="#eef3fa"/>
+  <rect x="24" y="214" width="592" height="34" rx="10" fill="#e3f4ec" stroke="#128263" stroke-width="2"/>
+  <text x="320" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#128263">Excel + Corporate Valuation (NPV/IRR/DDM/FCF) + SQL + Power BI + Python + AI</text>
+</svg>
