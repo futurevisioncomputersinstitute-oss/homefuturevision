@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrective RAG (CRAG) Explained: Catching Weak Retrievals</title>
+<meta name="description" content="How Corrective RAG (CRAG) grades retrieved chunks, drops noisy context, and triggers query rewrites or web search before an LLM hallucinates.">
+<link rel="canonical" href="https://futurevisioncomputers.com/blog/corrective-rag-crag-explained/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Corrective RAG (CRAG) Explained: Catching Weak Retrievals">
+<meta property="og:description" content="How Corrective RAG (CRAG) grades retrieved chunks, drops noisy context, and triggers query rewrites or web search before an LLM hallucinates.">
+<meta property="og:url" content="https://futurevisioncomputers.com/blog/corrective-rag-crag-explained/">
+<meta property="og:image" content="https://futurevisioncomputers.com/assets/blog/corrective-rag-crag-explained-cover.jpg">
+<meta property="og:image:alt" content="Future Vision Computer Institute, Surat">
+<meta property="og:site_name" content="Future Vision Computer Institute">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corrective RAG (CRAG) Explained: Catching Weak Retrievals">
+<meta name="twitter:description" content="How Corrective RAG (CRAG) grades retrieved chunks, drops noisy context, and triggers query rewrites or web search before an LLM hallucinates.">
+<meta name="twitter:image" content="https://futurevisioncomputers.com/assets/blog/corrective-rag-crag-explained-cover.jpg">
+<meta name="theme-color" content="#0f2747">
+<link rel="stylesheet" href="/assets/fv-site-chrome.css?v=e3a62bf5">
+<link rel="stylesheet" href="/assets/fv-theme.css">
+<link rel="stylesheet" href="/assets/fv-blog.css">
+<script src="/fv-mob.js?v=30"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "EducationalOrganization",
+        "LocalBusiness"
+      ],
+      "@id": "https://futurevisioncomputers.com/#org",
+      "name": "Future Vision Computer Institute",
+      "alternateName": "Future Vision Computers",
+      "url": "https://futurevisioncomputers.com/",
+      "telephone": "+91-98257-71678",
+      "logo": "https://futurevisioncomputers.com/assets/prerendered/89055029bb97a967.webp",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "G-40, Navmangalam Complex, Opp. Agrasen Bhavan, Citylight",
+        "addressLocality": "Surat",
+        "addressRegion": "Gujarat",
+        "postalCode": "395007",
+        "addressCountry": "IN"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Surat"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 21.1635452,
+        "longitude": 72.7930476
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "10:00",
+        "closes": "19:00"
+      },
+      "department": [
+        {
+          "@type": [
+            "EducationalOrganization",
+            "LocalBusiness"
+          ],
+          "name": "Future Vision Computer Institute - Citylight",
+          "telephone": "+919825771678",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "G-40, Navmangalam Complex, Opp. Agrasen Bhavan, Citylight",
+            "addressLocality": "Surat",
+            "addressRegion": "Gujarat",
+            "postalCode": "395007",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.1635452,
+            "longitude": 72.7930476
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "19:00"
+          }
+        },
+        {
+          "@type": [
+            "EducationalOrganization",
+            "LocalBusiness"
+          ],
+          "name": "Future Vision Computer Institute - Vesu",
+          "telephone": "+919825771678",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "G-48-B, J9 High Street, Canal Road, Vesu",
+            "addressLocality": "Surat",
+            "addressRegion": "Gujarat",
+            "postalCode": "395007",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.1459196,
+            "longitude": 72.7834767
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "19:00"
+          }
+        },
+        {
+          "@type": [
+            "EducationalOrganization",
+            "LocalBusiness"
+          ],
+          "name": "Future Vision Computer Institute - Pal",
+          "telephone": "+919825771678",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "115, Raj Victoria Complex, New Pal Lake Rd, near Galaxy Circle, Pal Gam",
+            "addressLocality": "Surat",
+            "addressRegion": "Gujarat",
+            "postalCode": "395009",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 21.1929034,
+            "longitude": 72.7775435
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "opens": "10:00",
+            "closes": "19:00"
+          }
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/future-vision-computer-institute-surat/",
+        "https://www.youtube.com/@futurevisioncomputers",
+        "https://www.facebook.com/futurevisioncomputer/",
+        "https://www.justdial.com/Surat/Future-Vision-Computers-Computer-Institute-In-Pal-Adajan-Near-Galaxy-Circle-Pal-Gam/0261PX261-X261-230328191130-R8G3_BZDET",
+        "https://www.indiamart.com/future-vision-computer/"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://futurevisioncomputers.com/blog/corrective-rag-crag-explained/#post",
+      "headline": "Corrective RAG (CRAG) Explained: Catching Weak Retrievals",
+      "description": "How Corrective RAG (CRAG) grades retrieved chunks, drops noisy context, and triggers query rewrites or web search before an LLM hallucinates.",
+      "url": "https://futurevisioncomputers.com/blog/corrective-rag-crag-explained/",
+      "mainEntityOfPage": "https://futurevisioncomputers.com/blog/corrective-rag-crag-explained/",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "inLanguage": "en-IN",
+      "image": "https://futurevisioncomputers.com/assets/blog/corrective-rag-crag-explained-cover.jpg",
+      "articleSection": "Python & AI",
+      "publisher": {
+        "@id": "https://futurevisioncomputers.com/#org"
+      },
+      "author": {
+        "@id": "https://futurevisioncomputers.com/#org"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "arXiv: Corrective Retrieval Augmented Generation (Yan et al.)",
+          "url": "https://arxiv.org/abs/2401.15884"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "LangChain Blog: Agentic RAG with LangGraph",
+          "url": "https://www.langchain.com/blog/agentic-rag-with-langgraph"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "LangGraph Docs: Build a custom RAG agent with LangGraph",
+          "url": "https://docs.langchain.com/oss/python/langgraph/agentic-rag"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "LangGraph GitHub: Corrective RAG (CRAG) notebook",
+          "url": "https://github.com/langchain-ai/langgraph/blob/main/examples/rag/langgraph_crag.ipynb"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://futurevisioncomputers.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://futurevisioncomputers.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Python & AI",
+          "item": "https://futurevisioncomputers.com/blog/category/python-ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Corrective RAG (CRAG) Explained: Catching Weak Retrievals"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Corrective RAG (CRAG) in simple words?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Corrective RAG is a retrieval workflow that checks whether fetched documents actually match the user’s question before the LLM answers. If the chunks look weak or wrong, the pipeline filters them out, rewrites the query, and searches another source such as the web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is CRAG different from Standard RAG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard RAG sends the top vector results straight into the prompt with no quality check. CRAG adds an evaluation gate that grades each chunk, trims irrelevant sentences, and triggers a fallback search whenever local evidence is insufficient."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Corrective RAG work without public web search?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. While the original paper uses web search as its external fallback, enterprise systems often route failed retrievals to a secondary internal index, a SQL tool, or a clear “not found in approved records” reply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does CRAG make a RAG chatbot slower?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Slightly, because grading retrieved chunks and running fallback searches take extra calls. Engineers keep latency low by grading chunks in parallel with fast small models or dedicated lightweight classifiers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Future Vision course in Surat teaches LangGraph and RAG workflows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our 11-month Advanced Certificate in Python & Agentic AI teaches Python, vector databases, RAG architectures, LangChain, LangGraph, and multi-agent workflows across 30+ hands-on projects at our Citylight, Vesu, and Pal centres."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"X5iPv1UCtttKDRA5G33rBg",debug:true});(function(w){var f=w.fetch;if(!f||w.__oaiqLead)return;w.__oaiqLead=1;w.fetch=function(u){try{var s=typeof u==='string'?u:(u&&u.url);if(s&&s.indexOf('script.google.com/macros')>-1&&w.oaiq)w.oaiq('measure','lead_created',{type:'customer_action'})}catch(e){}return f.apply(this,arguments)}})(window);</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "7qoy7luf48");
+</script>
+<script>/* Google tag: load on first interaction or after 6.0s. The gtag() stub below queues events meanwhile, so none are lost. */(function(){if(window.__fvGtagBoot)return;window.__fvGtagBoot=1;var ev=['scroll','pointerdown','keydown','touchstart'];function inject(){if(window.__fvGtagLoaded)return;window.__fvGtagLoaded=1;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1X52MQJ51V';document.head.appendChild(s)}function go(){if(window.__fvGtagQueued)return;window.__fvGtagQueued=1;ev.forEach(function(e){removeEventListener(e,go)});(window.requestIdleCallback||function(f){setTimeout(f,1)})(inject,{timeout:300})}ev.forEach(function(e){addEventListener(e,go,{passive:true})});setTimeout(go,6000)})();</script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1X52MQJ51V');
+</script>
+</head>
+<body class="fv-blogpage">
+
+<div class="fv-progress" id="fvProgress" aria-hidden="true"></div>
+
+<header class="fv-hdr">
+  <div class="fv-hdr-inner">
+    <button id="fv-ham" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button><a href="https://futurevisioncomputers.com/" style="display: flex; align-items: center; text-decoration: none;">
+      <img src="/assets/logo.webp" alt="Future Vision Computer Institute" style="height: 46px; width: auto; display: block;">
+    </a>
+    <nav class="fv-nav">
+      <div class="fv-navlinks-pc" data-fv-lifted="1" data-fv-svc="1" style="display: flex; align-items: center; gap: 22px;">
+        <div class="fv-cw">
+          <button class="fv-ctrig">Courses
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div class="fv-dd" id="fv-dd-main" data-fv-synced="1">
+            <div class="fv-dd-left">
+              <div class="fv-dd-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>
+                Domains
+              </div>
+              <div class="fv-dd-cat active" id="fvcat-dev">Development &amp; Agentic AI <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+              <div class="fv-dd-cat" id="fvcat-ana">Analysis &amp; Accounting <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+              <div class="fv-dd-cat" id="fvcat-des">Designing &amp; Marketing <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+              <div class="fv-dd-cat" id="fvcat-dig">Foundation Programs <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div>
+            <div class="fv-dd-cat" id="fvcat-pro">Professional Courses <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></div></div>
+            <div class="fv-dd-right">
+              <div id="fvpanel-dev">
+                <div class="fv-dd-rtitle">Development &amp; Agentic AI</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/python-foundation/"><span>Python Foundations Program</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/professionalpythondeveloper/"><span>Professional Python Developer</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/pythonagentic-ai/"><span>Advanced Certificate in Python &amp; Agentic AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/frontend-development/"><span>Frontend Development, MERN &amp; AI UI/UX</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/c-programming/"><span>C Programming Course</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/cpp-programming/"><span>C++ Programming Course</span></a></div>
+              </div>
+              <div id="fvpanel-ana" style="display: none;">
+                <div class="fv-dd-rtitle">Analysis &amp; Accounting</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/excel-powerbi/"><span>Advanced Excel &amp; Power BI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/business-analytics/"><span>Business Analytics Course</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/data-analytics/"><span>Advanced Data Analytics</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/financial-modelling-analytics/"><span>Financial Modelling &amp; Analytics</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/data-science/"><span>Advanced Certificate in Data Science &amp; Agentic AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/advanced-computer-accounting/"><span>Advanced Computer Accounting with GST &amp; Zoho Books</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/business-finance-accounting/"><span>Professional Business Finance &amp; Accounting</span></a></div>
+              </div>
+              <div id="fvpanel-des" style="display: none;">
+                <div class="fv-dd-rtitle">Designing &amp; Marketing</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/graphic-designing/"><span>Advanced Graphic Designing with Gen AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/digital-marketing-seo/"><span>Digital Marketing with Strategies &amp; Business Automation</span></a><a class="fv-dd-course" href="#"><span>Advanced Certificate in Digital Design &amp; Marketing with Gen AI</span></a></div>
+              </div>
+              <div id="fvpanel-dig" style="display: none;">
+                <div class="fv-dd-rtitle">Foundation Programs</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/computer-basics-genai/"><span>Computer Basics &amp; Gen AI Foundation</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/professional-office-genai/"><span>Professional Office &amp; Generative AI Essentials</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/graphic-designing/"><span>Basic Graphic Designing Course</span></a></div><a class="fv-dd-course" href="https://futurevisioncomputers.com/tally-prime-gst/">
+            </a></div><a class="fv-dd-course" href="https://futurevisioncomputers.com/tally-prime-gst/">
+          </a><div id="fvpanel-pro" style="display: none;">
+                <div class="fv-dd-rtitle">Professional Courses</div>
+                <div class="fv-dd-grid"><a class="fv-dd-course" href="https://futurevisioncomputers.com/data-analytics/"><span>Advanced Data Analytics</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/data-science/"><span>Advanced Certificate in Data Science &amp; Agentic AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/pythonagentic-ai/"><span>Advanced Certificate in Python &amp; Agentic AI</span></a><a class="fv-dd-course" href="https://futurevisioncomputers.com/digital-marketing-seo/"><span>Digital Marketing with Strategies &amp; Business Automation</span></a><a class="fv-dd-course" href="#"><span>Advanced Certificate in Digital Design &amp; Marketing with Gen AI</span></a></div>
+              </div></div><a class="fv-dd-course" href="https://futurevisioncomputers.com/tally-prime-gst/">
+        </a></div><a class="fv-dd-course" href="https://futurevisioncomputers.com/tally-prime-gst/">
+        </a>
+        
+        
+        
+        
+      </div>
+      <a href="https://futurevisioncomputers.com/#why" class="fv-navlink">Why us</a><a href="https://futurevisioncomputers.com/#reviews" class="fv-navlink">Reviews</a><a href="https://futurevisioncomputers.com/#centers" class="fv-navlink">Centres</a><a href="/blog/" class="fv-navlink">The Feed</a><a href="https://futurevisioncomputers.com/services/" class="fv-navlink">Services</a><a href="tel:+919825771678" class="fv-phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.24 1z"></path></svg>
+        <span class="fv-phone-lbl">9825771678</span>
+      </a>
+      <a href="/#enquiry" class="fv-enrol">Enrol Now</a>
+    </div></nav>
+  </div>
+  </header>
+
+<main class="fv-page fv-blog">
+
+<section class="fv-hero">
+  <div class="fv-in">
+    <nav class="fv-crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/blog/category/python-ai/">Python &amp; AI</a></li>
+        <li aria-current="page">Corrective RAG (CRAG) Explained: Catching Weak Retrievals</li>
+      </ol>
+    </nav>
+    <a class="fv-chip" href="/blog/category/python-ai/">Python &amp; AI</a>
+    <h1>Corrective RAG (CRAG) Explained: Catching Weak Retrievals</h1>
+    <p class="fv-dek">Standard RAG passes whatever the vector database returns straight to the language model. Here&rsquo;s how Corrective RAG checks retrieval quality first and repairs weak evidence before answering.</p>
+    <div class="fv-byline">
+      <span><span class="fv-avatar" aria-hidden="true">FV</span> <a href="https://www.linkedin.com/company/future-vision-computer-institute-surat/" rel="noopener" style="color:inherit">Future Vision Computers</a></span>
+      <span class="fv-dot" aria-hidden="true"></span>
+      <span>Updated 31 December 2026</span>
+      <span class="fv-dot" aria-hidden="true"></span>
+      <span>6 min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="fv-post">
+  <div class="fv-post-grid">
+
+    <aside class="fv-aside">
+      <details class="fv-toc" id="fvToc" open>
+        <summary>In this article</summary>
+        <ol>
+          <li><a href="#answer">The short answer</a></li>
+          <li><a href="#why-blind-retrieval-breaks">Why blind retrieval breaks RAG answers</a></li>
+          <li><a href="#how-crag-works">How Corrective RAG grades and repairs weak context</a></li>
+          <li><a href="#crag-in-langgraph">Building a CRAG loop with LangGraph</a></li>
+          <li><a href="#crag-steps">Five steps to add CRAG to a RAG workflow</a></li>
+          <li><a href="#where-crag-falls-short">Where Corrective RAG falls short</a></li>
+          <li><a href="#learn-crag-in-surat">Learning RAG and LangGraph in Surat</a></li>
+          <li><a href="#faq">Corrective RAG (CRAG): frequently asked questions</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </details>
+
+      <div class="fv-side-card">
+        <span class="fv-eyebrow">Learn it in Surat</span>
+        <h3>Python &amp; Agentic AI Course</h3>
+        <p>11-month hands-on program in Surat covering Python, SQL, ML, RAG, LangChain, LangGraph, and MCP across 30+ projects.</p>
+        <a class="fv-btn" href="/pythonagentic-ai/">See the course</a>
+      </div>
+    </aside>
+
+    <article class="fv-prose">
+
+<div class="fv-answer" id="answer">
+  <p><strong>Short answer.</strong> <strong>Corrective RAG (CRAG)</strong> adds a retrieval evaluator between your vector database and language model. Instead of trusting every returned chunk blindly, it scores retrieved evidence as correct, ambiguous, or incorrect. Relevant spans get filtered down, while weak or off-topic results trigger query rewriting and external web search before the LLM generates an answer.</p>
+  <p>AI Forward Deployed Engineers build CRAG loops in LangGraph so chatbots stop repeating stale or irrelevant documents.</p>
+</div>
+
+<p>Students at our Citylight, Vesu, and Pal centres in Surat often ask why a working RAG assistant still makes confident mistakes. Picture a Vesu electronics distributor building an internal support bot over product manuals and warranty PDFs. A technician asks about a brand-new firmware error released last week. Standard RAG pulls an old troubleshooting page from two years ago because it shares similar keywords, and the model presents outdated steps as fact.</p>
+
+<figure class="fv-fig">
+  <img src="/assets/blog/corrective-rag-crag-explained-workflow.svg" alt="Corrective RAG workflow showing a user query, retrieval evaluator scoring chunks into Correct, Ambiguous, or Incorrect branches, decompose-then-recompose refinement, query rewriting with web search fallback, and grounded LLM generation." width="640" height="340" loading="lazy" decoding="async">
+  <figcaption>Corrective RAG grades retrieved chunks first and routes weak evidence through refinement or web search.</figcaption>
+</figure>
+
+<h2 id="why-blind-retrieval-breaks">Why blind retrieval breaks RAG answers</h2>
+<p>In a standard RAG pipeline, the retriever always returns its top-k closest matches, even when none of them actually answer the question. The generator then tries to be helpful using flawed or incomplete context.</p>
+
+<p>We covered ingestion and hybrid search fixes in our guide on <a href="/blog/standard-rag-vs-production-rag-enterprise-search/">Standard RAG vs Production RAG</a>. Even with clean chunks and rerankers, three failures still appear in daily work:</p>
+
+<ul>
+  <li><strong>Missing coverage.</strong> The user asks about a topic not stored in your local knowledge base yet.</li>
+  <li><strong>Stale documents.</strong> A policy or price list changed last month, while older PDFs still score high on keyword overlap.</li>
+  <li><strong>Noisy chunks.</strong> A retrieved page holds one useful sentence buried inside ten paragraphs of unrelated boilerplate.</li>
+</ul>
+
+<p>As <a href="https://arxiv.org/abs/2401.15884" rel="noopener">Yan et al. (2024)</a> noted when introducing Corrective Retrieval Augmented Generation, large language models rely heavily on retrieved quality. Poor retrieval directly causes inaccurate or fabricated replies.</p>
+
+<h2 id="how-crag-works">How Corrective RAG grades and repairs weak context</h2>
+<p>CRAG inserts a lightweight retrieval evaluator right after vector search. According to the <a href="https://arxiv.org/abs/2401.15884" rel="noopener">original CRAG paper</a>, the evaluator scores document relevance and triggers one of three corrective actions.</p>
+
+<div class="fv-tw">
+  <table>
+    <thead>
+      <tr><th>Evaluator grade</th><th>What happened in retrieval</th><th>Corrective action taken</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Correct</strong></td><td>At least one chunk clearly answers the query</td><td>Run decompose-then-recompose to strip noisy sentences and keep key facts</td></tr>
+      <tr><td><strong>Ambiguous</strong></td><td>Chunks look partial, vague, or uncertain</td><td>Refine useful internal spans and combine them with external web search</td></tr>
+      <tr><td><strong>Incorrect</strong></td><td>Retrieved chunks are off-topic or outdated</td><td>Discard bad chunks, rewrite the query, and run a web search fallback</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="fv-hint">Swipe the table sideways to see everything &rarr;</p>
+
+<p>The <strong>decompose-then-recompose</strong> step is easy to overlook, yet it matters just as much as web fallback. By splitting a long chunk into short knowledge strips and keeping only relevant strips, the prompt stays compact and focused.</p>
+
+<figure class="fv-fig">
+  <img src="/assets/blog/corrective-rag-crag-explained-comparison.svg" alt="Comparison between Standard RAG and Corrective RAG: Standard RAG passes a stale 2024 chunk straight to the LLM, while Corrective RAG flags the chunk as incorrect, rewrites the query, runs a web search fallback, and answers accurately." width="640" height="290" loading="lazy" decoding="async">
+  <figcaption>A retrieval grader stops stale chunks from reaching the final answer prompt.</figcaption>
+</figure>
+
+<h2 id="crag-in-langgraph">Building a CRAG loop with LangGraph</h2>
+<p>In production Python apps, Forward Deployed Engineers rarely train a separate evaluator model from scratch. Instead, they implement CRAG as a stateful graph in <a href="https://www.langchain.com/blog/agentic-rag-with-langgraph" rel="noopener">LangGraph</a>, using an LLM with structured output as the document grader.</p>
+
+<p>As shown in the <a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" rel="noopener">LangGraph Agentic RAG documentation</a> and the official <a href="https://github.com/langchain-ai/langgraph/blob/main/examples/rag/langgraph_crag.ipynb" rel="noopener">LangGraph CRAG example notebook</a>, the workflow tracks state across four clear nodes.</p>
+
+<ul>
+  <li><strong>Retrieve node.</strong> Pulls candidate documents from your vector store or hybrid index.</li>
+  <li><strong>Grade documents node.</strong> Scores each chunk against the user question with a strict binary or tiered schema.</li>
+  <li><strong>Transform query and web search nodes.</strong> Rewrites conversational queries into crisp search terms and calls a search API like Tavily when local chunks fail.</li>
+  <li><strong>Generate node.</strong> Writes the final response strictly from the filtered or freshly searched context.</li>
+</ul>
+
+<p>Pairing the grader with <a href="/blog/pydantic-for-ai-engineers-structured-outputs/">Pydantic structured outputs</a> ensures every relevance check returns a clean boolean or category label that conditional edges can route reliably.</p>
+
+<h2 id="crag-steps">Five steps to add CRAG to a RAG workflow</h2>
+<p>Follow this order when upgrading a standard chatbot into a self-checking CRAG pipeline.</p>
+<ol class="fv-steps">
+  <li><strong>Start with a typed graph state</strong>Store the user question, retrieved documents, rewritten query, and a fallback flag inside a typed state dictionary.</li>
+  <li><strong>Grade chunks individually before generation</strong>Evaluate each retrieved chunk separately instead of judging the entire batch as one block.</li>
+  <li><strong>Drop irrelevant chunks immediately</strong>Remove every chunk that fails the grader so off-topic text never pollutes the context window.</li>
+  <li><strong>Rewrite the query before fallback search</strong>Convert vague follow-up questions into standalone search phrases before calling web search or a secondary index.</li>
+  <li><strong>Cap retries and log fallback rates</strong>Set a hard limit of one or two search loops, and track how often fallback triggers so you can fix missing local docs.</li>
+</ol>
+
+<h2 id="where-crag-falls-short">Where Corrective RAG falls short</h2>
+<p>Corrective RAG improves answer reliability, yet it adds real trade-offs. Every grading step and query rewrite costs extra model tokens and adds latency before the user sees the first word.</p>
+
+<p>Public web search also cannot solve every failure. If a Surat textile firm asks about confidential GST ledger rules or private vendor discounts, falling back to Google or Tavily will not find internal records. In those cases, fallback must query a verified internal SQL database or ask the user to clarify rather than searching the public web.</p>
+
+<p>Finally, CRAG depends on an accurate grader. If your grading prompt misunderstands industry acronyms or strict product codes, it may discard a valid internal document and trigger unnecessary web searches.</p>
+
+<h2 id="learn-crag-in-surat">Learning RAG and LangGraph in Surat</h2>
+<p>At Future Vision Computer Institute across Citylight, Vesu, and Pal (teaching in Surat since 2006), we help students progress from basic Python scripts to self-checking AI workflows. Learners building backend skills join our 4-month (144+ hours) <a href="/professionalpythondeveloper/">Professional Python Developer</a> track, which covers OOP, Advanced SQL, FastAPI, Pydantic, MCP, and RAG AI agents across 20+ projects.</p>
+
+<p>For complete depth in retrieval and agent orchestration, join our 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a>. Across 30+ projects, it covers Python, SQL, Machine Learning, Deep Learning, LLMs, RAG, LangChain, LangGraph, and MCP.</p>
+
+<p>Students aiming for broader analytics and modelling can explore our 11-month <a href="/data-science/">Advanced Certificate in Data Science &amp; Agentic AI</a>. It spans 14 modules and 200+ learning hours across Python, SQL, Power BI, statistics, NLP, and Agentic AI.</p>
+
+<div class="fv-callout">
+  <p><strong>Want to build stateful LangGraph and CRAG agents in Python?</strong> Explore the curriculum in our 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a>.</p>
+  <a class="fv-go" href="/pythonagentic-ai/">View course &rarr;</a>
+</div>
+
+<div class="fv-cta">
+  <h3>Not sure which Python or AI course fits your background?</h3>
+  <p>Message our counsellors on WhatsApp to compare batch timings and syllabi across our Citylight, Vesu, and Pal centres.</p>
+  <a class="fv-btn" href="https://wa.me/919825771678">Talk to a counsellor on WhatsApp</a>
+</div>
+
+<h2 id="faq">Corrective RAG (CRAG): frequently asked questions</h2>
+<div class="fv-faq">
+  <div>
+    <h3>What is Corrective RAG (CRAG) in simple words?</h3>
+    <p>Corrective RAG is a retrieval workflow that checks whether fetched documents actually match the user&rsquo;s question before the LLM answers. If the chunks look weak or wrong, the pipeline filters them out, rewrites the query, and searches another source such as the web.</p>
+  </div>
+  <div>
+    <h3>How is CRAG different from Standard RAG?</h3>
+    <p>Standard RAG sends the top vector results straight into the prompt with no quality check. CRAG adds an evaluation gate that grades each chunk, trims irrelevant sentences, and triggers a fallback search whenever local evidence is insufficient.</p>
+  </div>
+  <div>
+    <h3>Can Corrective RAG work without public web search?</h3>
+    <p>Yes. While the original paper uses web search as its external fallback, enterprise systems often route failed retrievals to a secondary internal index, a SQL tool, or a clear &ldquo;not found in approved records&rdquo; reply.</p>
+  </div>
+  <div>
+    <h3>Does CRAG make a RAG chatbot slower?</h3>
+    <p>Slightly, because grading retrieved chunks and running fallback searches take extra calls. Engineers keep latency low by grading chunks in parallel with fast small models or dedicated lightweight classifiers.</p>
+  </div>
+  <div>
+    <h3>Which Future Vision course in Surat teaches LangGraph and RAG workflows?</h3>
+    <p>Our 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a> teaches Python, vector databases, RAG architectures, LangChain, LangGraph, and multi-agent workflows across 30+ hands-on projects at our Citylight, Vesu, and Pal centres.</p>
+  </div>
+</div>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="fv-sources">
+          <li><a href="https://arxiv.org/abs/2401.15884" rel="noopener">arXiv: Corrective Retrieval Augmented Generation (Yan et al.)</a></li>
+          <li><a href="https://www.langchain.com/blog/agentic-rag-with-langgraph" rel="noopener">LangChain Blog: Agentic RAG with LangGraph</a></li>
+          <li><a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" rel="noopener">LangGraph Docs: Build a custom RAG agent with LangGraph</a></li>
+          <li><a href="https://github.com/langchain-ai/langgraph/blob/main/examples/rag/langgraph_crag.ipynb" rel="noopener">LangGraph GitHub: Corrective RAG (CRAG) notebook</a></li>
+      </ul>
+
+
+    </article>
+  </div>
+</section>
+
+<section class="fv-sec tint">
+  <div class="fv-in">
+    <span class="fv-eyebrow">Which course fits you?</span>
+    <h2>Pick the course that matches your goal</h2>
+    <p class="fv-pickdek">Every course below is taught in-centre in Surat, with AI built in. Look at the details and choose the one that fits where you are today.</p>
+    <div class="fv-ccards">
+      <div class="fv-ccard">
+        <img class="fv-cimg" src="/assets/pythonagenticai.webp" alt="Advanced Certificate in Python &amp; Agentic AI" width="1000" height="1000" loading="lazy" decoding="async">
+        <div class="fv-cbody">
+          <h3>Advanced Certificate in Python &amp; Agentic AI</h3>
+          <div class="fv-cmeta"><span>&#9201; 11 Months</span><span>&#9656; Advanced → Job-ready</span></div>
+          <p>Python to Machine Learning, Generative AI and autonomous Agentic AI systems.</p>
+          <div class="fv-cchips"><span class="fv-cchip">Python</span><span class="fv-cchip">Gen AI</span><span class="fv-cchip">Agentic AI</span></div>
+          <div class="fv-cfoot">
+            <a class="fv-cview" href="/pythonagentic-ai/" target="_blank" rel="noopener">View course &rarr;</a>
+            <div class="fv-cact">
+              <a class="fv-cwa" href="https://wa.me/919825771678?text=Hi%20I%20would%20like%20to%20enquire%20about%20your%20Advanced%20Certificate%20in%20Python%20%26%20Agentic%20AI%20program" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15s-.75.95-.9 1.15-.35.2-.65.05a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.65-2.05c-.15-.3 0-.45.15-.6l.45-.55c.15-.2.2-.3.3-.5s.05-.4 0-.55-.65-1.55-.9-2.15c-.25-.55-.5-.5-.65-.5h-.55a1.05 1.05 0 0 0-.8.35 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.35c.7.3 1.25.5 1.65.6a4 4 0 0 0 1.85.1 3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .15-1.4c-.05-.15-.25-.2-.55-.35zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.85-1.45A10 10 0 1 0 12 2zm0 18.3a8.3 8.3 0 0 1-4.25-1.15l-.3-.2-2.85.85.9-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg></a>
+              <a class="fv-cenq" href="/#enquiry">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fv-ccard">
+        <img class="fv-cimg" src="/assets/datascienceagenticai.webp" alt="Advanced Certificate in Data Science &amp; Agentic AI" width="1000" height="1000" loading="lazy" decoding="async">
+        <div class="fv-cbody">
+          <h3>Advanced Certificate in Data Science &amp; Agentic AI</h3>
+          <div class="fv-cmeta"><span>&#9201; 11 Months</span><span>&#9656; Advanced → Job-ready</span></div>
+          <p>Statistics, ML, Deep Learning, NLP and Agentic AI — become a complete data scientist.</p>
+          <div class="fv-cchips"><span class="fv-cchip">ML</span><span class="fv-cchip">Data Science</span><span class="fv-cchip">Agentic AI</span></div>
+          <div class="fv-cfoot">
+            <a class="fv-cview" href="/data-science/" target="_blank" rel="noopener">View course &rarr;</a>
+            <div class="fv-cact">
+              <a class="fv-cwa" href="https://wa.me/919825771678?text=Hi%20I%20would%20like%20to%20enquire%20about%20your%20Advanced%20Certificate%20in%20Data%20Science%20%26%20Agentic%20AI%20program" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15s-.75.95-.9 1.15-.35.2-.65.05a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.65-2.05c-.15-.3 0-.45.15-.6l.45-.55c.15-.2.2-.3.3-.5s.05-.4 0-.55-.65-1.55-.9-2.15c-.25-.55-.5-.5-.65-.5h-.55a1.05 1.05 0 0 0-.8.35 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.35c.7.3 1.25.5 1.65.6a4 4 0 0 0 1.85.1 3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .15-1.4c-.05-.15-.25-.2-.55-.35zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.85-1.45A10 10 0 1 0 12 2zm0 18.3a8.3 8.3 0 0 1-4.25-1.15l-.3-.2-2.85.85.9-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg></a>
+              <a class="fv-cenq" href="/#enquiry">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fv-ccard">
+        <img class="fv-cimg" src="/assets/python-professional.webp" alt="Professional Python Developer" width="1000" height="1000" loading="lazy" decoding="async">
+        <div class="fv-cbody">
+          <h3>Professional Python Developer</h3>
+          <div class="fv-cmeta"><span>&#9201; 4 Months</span><span>&#9656; Beginner → Job-ready</span></div>
+          <p>Master Python, OOP, Advanced SQL, Flask and AI tools to build real backend applications.</p>
+          <div class="fv-cchips"><span class="fv-cchip">Python</span><span class="fv-cchip">SQL</span><span class="fv-cchip">Flask</span></div>
+          <div class="fv-cfoot">
+            <a class="fv-cview" href="/professionalpythondeveloper/" target="_blank" rel="noopener">View course &rarr;</a>
+            <div class="fv-cact">
+              <a class="fv-cwa" href="https://wa.me/919825771678?text=Hi%20I%20would%20like%20to%20enquire%20about%20your%20Professional%20Python%20Developer%20program" target="_blank" rel="noopener" aria-label="Enquire on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.7-.85-2-.95-.25-.1-.45-.15-.65.15s-.75.95-.9 1.15-.35.2-.65.05a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.65-2.05c-.15-.3 0-.45.15-.6l.45-.55c.15-.2.2-.3.3-.5s.05-.4 0-.55-.65-1.55-.9-2.15c-.25-.55-.5-.5-.65-.5h-.55a1.05 1.05 0 0 0-.8.35 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.35c.7.3 1.25.5 1.65.6a4 4 0 0 0 1.85.1 3 3 0 0 0 2-1.4 2.5 2.5 0 0 0 .15-1.4c-.05-.15-.25-.2-.55-.35zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.85-1.45A10 10 0 1 0 12 2zm0 18.3a8.3 8.3 0 0 1-4.25-1.15l-.3-.2-2.85.85.9-2.8-.2-.3A8.3 8.3 0 1 1 12 20.3z"/></svg></a>
+              <a class="fv-cenq" href="/#enquiry">Enquire</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background: rgb(255, 255, 255); border-top: 1px solid var(--c-border); padding: 40px 24px;">
+    <div style="max-width: 1180px; margin: 0px auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+      <div class="fv-ftr-logo" style="display: inline-flex; align-items: center;">
+        <img src="/assets/prerendered/89055029bb97a967.webp" alt="Future Vision Computer Institute" style="height: 40px; width: auto; display: block;">
+      </div>
+      <div class="fv-ftr-copywrap" style="flex: 1 1 0%; text-align: center; font-size: 13px; color: var(--c-muted); min-width: 220px;"><span class="fv-ftr-copy">© 2026 Future Vision Computers</span> <span class="fv-ftr-loc">· CityLight | Vesu | Pal · <a href="/about-future-vision-computer-institute/" style="color: inherit; text-decoration: underline;">About us</a></span></div>
+      <div class="fv-ftr-icons" style="display: flex; gap: 22px; align-items: center; flex-wrap: wrap;">
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <a href="https://www.instagram.com/futurevisioncomputers/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="scp7" style="width: 34px; height: 34px; border-radius: 9px; background: var(--c-tint); border: 1px solid var(--c-border); display: inline-flex; align-items: center; justify-content: center; color: var(--c-primary); flex-shrink: 0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a href="https://www.facebook.com/share/1GVQekSScY/" target="_blank" rel="noopener" aria-label="Facebook" class="scp7" style="width: 34px; height: 34px; border-radius: 9px; background: var(--c-tint); border: 1px solid var(--c-border); display: inline-flex; align-items: center; justify-content: center; color: var(--c-primary); flex-shrink: 0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5.5h-3c-2.2 0-3.8 1.8-3.8 4V11H8v3.5h2.2V22h3.6v-7.5h2.5l.5-3.5h-3V9.5c0-.3.2-.5.7-.5z"></path></svg>
+          </a>
+          <a href="https://in.linkedin.com/company/future-vision-computer-institute-surat" target="_blank" rel="noopener" aria-label="LinkedIn" class="scp7" style="width: 34px; height: 34px; border-radius: 9px; background: var(--c-tint); border: 1px solid var(--c-border); display: inline-flex; align-items: center; justify-content: center; color: var(--c-primary); flex-shrink: 0;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.5H3.6V20h3.3zM5.25 3.5A1.9 1.9 0 1 0 5.3 7.3a1.9 1.9 0 0 0-.05-3.8zM20.4 20v-6.3c0-3.3-1.8-4.9-4.1-4.9-1.9 0-2.7 1-3.2 1.8V8.5H9.8c.05.9 0 11.5 0 11.5h3.3v-6.4c0-.3 0-.6.1-.8.25-.6.8-1.3 1.8-1.3 1.3 0 1.9 1 1.9 2.5V20z"></path></svg>
+          </a>
+          <a href="https://www.snapchat.com/add/futurevisionsrt?share_id=UizwYL8Ex9Y&amp;locale=en-IN" target="_blank" rel="noopener" aria-label="Snapchat" class="scp7" style="width: 34px; height: 34px; border-radius: 9px; background: var(--c-tint); border: 1px solid var(--c-border); display: inline-flex; align-items: center; justify-content: center; color: var(--c-primary); flex-shrink: 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c2.6 0 4.3 1.9 4.4 4.4.05.85 0 1.65-.05 2.45.2.1.45.15.7.1.3-.05.6-.2.95-.2.55 0 1.05.35 1.05.9 0 .65-.7.9-1.25 1.05-.35.1-.85.2-.95.55-.1.35.15.75.4 1.15.6.95 1.5 1.8 2.65 2.15.35.1.55.25.55.55 0 .65-1.55 1.05-2.1 1.15-.15.3-.05.95-.55 1.05-.35.05-.8-.1-1.35-.1-.5 0-1 .1-1.5.45-.65.45-1.4 1.05-2.85 1.05s-2.2-.6-2.85-1.05c-.5-.35-1-.45-1.5-.45-.55 0-1 .15-1.35.1-.5-.1-.4-.75-.55-1.05-.55-.1-2.1-.5-2.1-1.15 0-.3.2-.45.55-.55 1.15-.35 2.05-1.2 2.65-2.15.25-.4.5-.8.4-1.15-.1-.35-.6-.45-.95-.55C4.7 11.85 4 11.6 4 10.95c0-.55.5-.9 1.05-.9.35 0 .65.15.95.2.25.05.5 0 .7-.1-.05-.8-.1-1.6-.05-2.45C6.7 5.2 8.4 3.3 11 3.3c.18 0 .35-.02.5-.05A1.6 1.6 0 0 1 12 2.2z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<div class="fv-sticky-cta">
+  <span>Need help choosing a course?</span>
+  <a href="https://wa.me/919825771678">WhatsApp us</a>
+</div>
+
+<script>
+(function () {
+  var bar = document.getElementById('fvProgress');
+  var toc = document.getElementById('fvToc');
+  var links = [].slice.call(document.querySelectorAll('.fv-toc a'));
+
+  // the shared header's Enrol button points at #enquiry, which only exists on the home page
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href="#enquiry"]');
+    if (a) { ev.preventDefault(); location.href = '/#enquiry'; }
+  });
+
+  // contents list: open on desktop, collapsed on phone and tablet
+  if (toc && window.matchMedia && !window.matchMedia('(min-width:1024px)').matches) {
+    toc.removeAttribute('open');
+  }
+
+  // reading progress
+  var ticking = false;
+  function paint() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(h.scrollTop / max, 1) : 0) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(paint); }
+  }, { passive: true });
+  paint();
+
+  // highlight the section being read
+  if ('IntersectionObserver' in window && links.length) {
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && map[en.target.id]) {
+          links.forEach(function (a) { a.classList.remove('is-active'); });
+          map[en.target.id].classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>

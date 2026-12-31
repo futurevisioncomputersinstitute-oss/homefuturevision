@@ -1,0 +1,143 @@
+---
+title: Corrective RAG (CRAG) Explained: Catching Weak Retrievals
+slug: corrective-rag-crag-explained
+category: python-ai
+description: How Corrective RAG (CRAG) grades retrieved chunks, drops noisy context, and triggers query rewrites or web search before an LLM hallucinates.
+dek: Standard RAG passes whatever the vector database returns straight to the language model. Here&rsquo;s how Corrective RAG checks retrieval quality first and repairs weak evidence before answering.
+date: 2026-12-31
+updated: 2026-12-31
+readtime: 6
+image: /assets/blog/corrective-rag-crag-explained-cover.jpg
+courses: pythonagentic-ai, data-science, professionalpythondeveloper
+related: /pythonagentic-ai/ | Advanced Certificate in Python & Agentic AI | 11-month program (30+ projects) covering Python, ML, RAG, LangChain, LangGraph, and MCP.
+related: /data-science/ | Advanced Certificate in Data Science & Agentic AI | 11-month program (14 modules, 200+ hours) covering Python, SQL, Power BI, ML, NLP, and Agentic AI.
+related: /professionalpythondeveloper/ | Professional Python Developer | 4-month (144+ hours) track covering OOP, Advanced SQL, FastAPI, Pydantic, MCP, and AI agents.
+source: arXiv: Corrective Retrieval Augmented Generation (Yan et al.) | https://arxiv.org/abs/2401.15884
+source: LangChain Blog: Agentic RAG with LangGraph | https://www.langchain.com/blog/agentic-rag-with-langgraph
+source: LangGraph Docs: Build a custom RAG agent with LangGraph | https://docs.langchain.com/oss/python/langgraph/agentic-rag
+source: LangGraph GitHub: Corrective RAG (CRAG) notebook | https://github.com/langchain-ai/langgraph/blob/main/examples/rag/langgraph_crag.ipynb
+cta_title: Python & Agentic AI Course
+cta_text: 11-month hands-on program in Surat covering Python, SQL, ML, RAG, LangChain, LangGraph, and MCP across 30+ projects.
+cta_link: /pythonagentic-ai/
+---
+<div class="fv-answer" id="answer">
+  <p><strong>Short answer.</strong> <strong>Corrective RAG (CRAG)</strong> adds a retrieval evaluator between your vector database and language model. Instead of trusting every returned chunk blindly, it scores retrieved evidence as correct, ambiguous, or incorrect. Relevant spans get filtered down, while weak or off-topic results trigger query rewriting and external web search before the LLM generates an answer.</p>
+  <p>AI Forward Deployed Engineers build CRAG loops in LangGraph so chatbots stop repeating stale or irrelevant documents.</p>
+</div>
+
+<p>Students at our Citylight, Vesu, and Pal centres in Surat often ask why a working RAG assistant still makes confident mistakes. Picture a Vesu electronics distributor building an internal support bot over product manuals and warranty PDFs. A technician asks about a brand-new firmware error released last week. Standard RAG pulls an old troubleshooting page from two years ago because it shares similar keywords, and the model presents outdated steps as fact.</p>
+
+<figure class="fv-fig">
+  <img src="/assets/blog/corrective-rag-crag-explained-workflow.svg" alt="Corrective RAG workflow showing a user query, retrieval evaluator scoring chunks into Correct, Ambiguous, or Incorrect branches, decompose-then-recompose refinement, query rewriting with web search fallback, and grounded LLM generation." width="640" height="340" loading="lazy" decoding="async">
+  <figcaption>Corrective RAG grades retrieved chunks first and routes weak evidence through refinement or web search.</figcaption>
+</figure>
+
+<h2 id="why-blind-retrieval-breaks">Why blind retrieval breaks RAG answers</h2>
+<p>In a standard RAG pipeline, the retriever always returns its top-k closest matches, even when none of them actually answer the question. The generator then tries to be helpful using flawed or incomplete context.</p>
+
+<p>We covered ingestion and hybrid search fixes in our guide on <a href="/blog/standard-rag-vs-production-rag-enterprise-search/">Standard RAG vs Production RAG</a>. Even with clean chunks and rerankers, three failures still appear in daily work:</p>
+
+<ul>
+  <li><strong>Missing coverage.</strong> The user asks about a topic not stored in your local knowledge base yet.</li>
+  <li><strong>Stale documents.</strong> A policy or price list changed last month, while older PDFs still score high on keyword overlap.</li>
+  <li><strong>Noisy chunks.</strong> A retrieved page holds one useful sentence buried inside ten paragraphs of unrelated boilerplate.</li>
+</ul>
+
+<p>As <a href="https://arxiv.org/abs/2401.15884" rel="noopener">Yan et al. (2024)</a> noted when introducing Corrective Retrieval Augmented Generation, large language models rely heavily on retrieved quality. Poor retrieval directly causes inaccurate or fabricated replies.</p>
+
+<h2 id="how-crag-works">How Corrective RAG grades and repairs weak context</h2>
+<p>CRAG inserts a lightweight retrieval evaluator right after vector search. According to the <a href="https://arxiv.org/abs/2401.15884" rel="noopener">original CRAG paper</a>, the evaluator scores document relevance and triggers one of three corrective actions.</p>
+
+<div class="fv-tw">
+  <table>
+    <thead>
+      <tr><th>Evaluator grade</th><th>What happened in retrieval</th><th>Corrective action taken</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Correct</strong></td><td>At least one chunk clearly answers the query</td><td>Run decompose-then-recompose to strip noisy sentences and keep key facts</td></tr>
+      <tr><td><strong>Ambiguous</strong></td><td>Chunks look partial, vague, or uncertain</td><td>Refine useful internal spans and combine them with external web search</td></tr>
+      <tr><td><strong>Incorrect</strong></td><td>Retrieved chunks are off-topic or outdated</td><td>Discard bad chunks, rewrite the query, and run a web search fallback</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="fv-hint">Swipe the table sideways to see everything &rarr;</p>
+
+<p>The <strong>decompose-then-recompose</strong> step is easy to overlook, yet it matters just as much as web fallback. By splitting a long chunk into short knowledge strips and keeping only relevant strips, the prompt stays compact and focused.</p>
+
+<figure class="fv-fig">
+  <img src="/assets/blog/corrective-rag-crag-explained-comparison.svg" alt="Comparison between Standard RAG and Corrective RAG: Standard RAG passes a stale 2024 chunk straight to the LLM, while Corrective RAG flags the chunk as incorrect, rewrites the query, runs a web search fallback, and answers accurately." width="640" height="290" loading="lazy" decoding="async">
+  <figcaption>A retrieval grader stops stale chunks from reaching the final answer prompt.</figcaption>
+</figure>
+
+<h2 id="crag-in-langgraph">Building a CRAG loop with LangGraph</h2>
+<p>In production Python apps, Forward Deployed Engineers rarely train a separate evaluator model from scratch. Instead, they implement CRAG as a stateful graph in <a href="https://www.langchain.com/blog/agentic-rag-with-langgraph" rel="noopener">LangGraph</a>, using an LLM with structured output as the document grader.</p>
+
+<p>As shown in the <a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" rel="noopener">LangGraph Agentic RAG documentation</a> and the official <a href="https://github.com/langchain-ai/langgraph/blob/main/examples/rag/langgraph_crag.ipynb" rel="noopener">LangGraph CRAG example notebook</a>, the workflow tracks state across four clear nodes.</p>
+
+<ul>
+  <li><strong>Retrieve node.</strong> Pulls candidate documents from your vector store or hybrid index.</li>
+  <li><strong>Grade documents node.</strong> Scores each chunk against the user question with a strict binary or tiered schema.</li>
+  <li><strong>Transform query and web search nodes.</strong> Rewrites conversational queries into crisp search terms and calls a search API like Tavily when local chunks fail.</li>
+  <li><strong>Generate node.</strong> Writes the final response strictly from the filtered or freshly searched context.</li>
+</ul>
+
+<p>Pairing the grader with <a href="/blog/pydantic-for-ai-engineers-structured-outputs/">Pydantic structured outputs</a> ensures every relevance check returns a clean boolean or category label that conditional edges can route reliably.</p>
+
+<h2 id="crag-steps">Five steps to add CRAG to a RAG workflow</h2>
+<p>Follow this order when upgrading a standard chatbot into a self-checking CRAG pipeline.</p>
+<ol class="fv-steps">
+  <li><strong>Start with a typed graph state</strong>Store the user question, retrieved documents, rewritten query, and a fallback flag inside a typed state dictionary.</li>
+  <li><strong>Grade chunks individually before generation</strong>Evaluate each retrieved chunk separately instead of judging the entire batch as one block.</li>
+  <li><strong>Drop irrelevant chunks immediately</strong>Remove every chunk that fails the grader so off-topic text never pollutes the context window.</li>
+  <li><strong>Rewrite the query before fallback search</strong>Convert vague follow-up questions into standalone search phrases before calling web search or a secondary index.</li>
+  <li><strong>Cap retries and log fallback rates</strong>Set a hard limit of one or two search loops, and track how often fallback triggers so you can fix missing local docs.</li>
+</ol>
+
+<h2 id="where-crag-falls-short">Where Corrective RAG falls short</h2>
+<p>Corrective RAG improves answer reliability, yet it adds real trade-offs. Every grading step and query rewrite costs extra model tokens and adds latency before the user sees the first word.</p>
+
+<p>Public web search also cannot solve every failure. If a Surat textile firm asks about confidential GST ledger rules or private vendor discounts, falling back to Google or Tavily will not find internal records. In those cases, fallback must query a verified internal SQL database or ask the user to clarify rather than searching the public web.</p>
+
+<p>Finally, CRAG depends on an accurate grader. If your grading prompt misunderstands industry acronyms or strict product codes, it may discard a valid internal document and trigger unnecessary web searches.</p>
+
+<h2 id="learn-crag-in-surat">Learning RAG and LangGraph in Surat</h2>
+<p>At Future Vision Computer Institute across Citylight, Vesu, and Pal (teaching in Surat since 2006), we help students progress from basic Python scripts to self-checking AI workflows. Learners building backend skills join our 4-month (144+ hours) <a href="/professionalpythondeveloper/">Professional Python Developer</a> track, which covers OOP, Advanced SQL, FastAPI, Pydantic, MCP, and RAG AI agents across 20+ projects.</p>
+
+<p>For complete depth in retrieval and agent orchestration, join our 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a>. Across 30+ projects, it covers Python, SQL, Machine Learning, Deep Learning, LLMs, RAG, LangChain, LangGraph, and MCP.</p>
+
+<p>Students aiming for broader analytics and modelling can explore our 11-month <a href="/data-science/">Advanced Certificate in Data Science &amp; Agentic AI</a>. It spans 14 modules and 200+ learning hours across Python, SQL, Power BI, statistics, NLP, and Agentic AI.</p>
+
+<div class="fv-callout">
+  <p><strong>Want to build stateful LangGraph and CRAG agents in Python?</strong> Explore the curriculum in our 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a>.</p>
+  <a class="fv-go" href="/pythonagentic-ai/">View course &rarr;</a>
+</div>
+
+<div class="fv-cta">
+  <h3>Not sure which Python or AI course fits your background?</h3>
+  <p>Message our counsellors on WhatsApp to compare batch timings and syllabi across our Citylight, Vesu, and Pal centres.</p>
+  <a class="fv-btn" href="https://wa.me/919825771678">Talk to a counsellor on WhatsApp</a>
+</div>
+
+<h2 id="faq">Corrective RAG (CRAG): frequently asked questions</h2>
+<div class="fv-faq">
+  <div>
+    <h3>What is Corrective RAG (CRAG) in simple words?</h3>
+    <p>Corrective RAG is a retrieval workflow that checks whether fetched documents actually match the user&rsquo;s question before the LLM answers. If the chunks look weak or wrong, the pipeline filters them out, rewrites the query, and searches another source such as the web.</p>
+  </div>
+  <div>
+    <h3>How is CRAG different from Standard RAG?</h3>
+    <p>Standard RAG sends the top vector results straight into the prompt with no quality check. CRAG adds an evaluation gate that grades each chunk, trims irrelevant sentences, and triggers a fallback search whenever local evidence is insufficient.</p>
+  </div>
+  <div>
+    <h3>Can Corrective RAG work without public web search?</h3>
+    <p>Yes. While the original paper uses web search as its external fallback, enterprise systems often route failed retrievals to a secondary internal index, a SQL tool, or a clear &ldquo;not found in approved records&rdquo; reply.</p>
+  </div>
+  <div>
+    <h3>Does CRAG make a RAG chatbot slower?</h3>
+    <p>Slightly, because grading retrieved chunks and running fallback searches take extra calls. Engineers keep latency low by grading chunks in parallel with fast small models or dedicated lightweight classifiers.</p>
+  </div>
+  <div>
+    <h3>Which Future Vision course in Surat teaches LangGraph and RAG workflows?</h3>
+    <p>Our 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a> teaches Python, vector databases, RAG architectures, LangChain, LangGraph, and multi-agent workflows across 30+ hands-on projects at our Citylight, Vesu, and Pal centres.</p>
+  </div>
+</div>

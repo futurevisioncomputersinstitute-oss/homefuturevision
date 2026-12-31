@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Standard RAG versus Corrective RAG when retrieval returns off-topic chunks</title>
+  <desc>Two-column comparison showing Standard RAG passing an outdated chunk straight to the LLM and producing a wrong answer, versus Corrective RAG rejecting the stale chunk, rewriting the query, and answering accurately.</desc>
+
+  <!-- Left: Standard RAG -->
+  <rect x="16" y="18" width="292" height="252" rx="14" fill="#f7f9fc" stroke="#cfd8e3" stroke-width="1.5"/>
+  <rect x="30" y="32" width="128" height="24" rx="12" fill="#44546b"/>
+  <text x="94" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Standard RAG</text>
+
+  <rect x="30" y="70" width="264" height="54" rx="8" fill="#ffffff" stroke="#cfd8e3"/>
+  <text x="42" y="92" font-size="11.5" font-weight="700" fill="#0f2747">Retrieved Chunk (Stale Match)</text>
+  <text x="42" y="110" font-size="11" fill="#44546b">"2024 guide: reset device via Port A"</text>
+
+  <path d="M162 128 L162 146" stroke="#44546b" stroke-width="2" fill="none"/>
+  <polygon points="157,144 162,152 167,144" fill="#44546b"/>
+
+  <rect x="30" y="154" width="264" height="44" rx="8" fill="#fdf3d4" stroke="#d99b16"/>
+  <text x="162" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a5a00">No relevance check before LLM</text>
+
+  <path d="M162 200 L162 214" stroke="#44546b" stroke-width="2" fill="none"/>
+  <polygon points="157,212 162,220 167,212" fill="#44546b"/>
+
+  <rect x="30" y="222" width="264" height="34" rx="8" fill="#ffffff" stroke="#d99b16"/>
+  <text x="162" y="243" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2747">LLM repeats outdated steps</text>
+
+  <!-- Right: Corrective RAG -->
+  <rect x="332" y="18" width="292" height="252" rx="14" fill="#e3f4ec" stroke="#128263" stroke-width="1.5"/>
+  <rect x="346" y="32" width="144" height="24" rx="12" fill="#128263"/>
+  <text x="418" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Corrective RAG</text>
+
+  <rect x="346" y="70" width="264" height="54" rx="8" fill="#ffffff" stroke="#b7e1cd"/>
+  <text x="358" y="92" font-size="11.5" font-weight="700" fill="#0f2747">Grader Flags: "Incorrect"</text>
+  <text x="358" y="110" font-size="11" fill="#44546b">2024 chunk fails new firmware query</text>
+
+  <path d="M478 128 L478 146" stroke="#128263" stroke-width="2" fill="none"/>
+  <polygon points="473,144 478,152 483,144" fill="#128263"/>
+
+  <rect x="346" y="154" width="264" height="44" rx="8" fill="#e8f0fa" stroke="#2a5fa0"/>
+  <text x="478" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f2747">Rewrite query + run web fallback</text>
+
+  <path d="M478 200 L478 214" stroke="#128263" stroke-width="2" fill="none"/>
+  <polygon points="473,212 478,220 483,212" fill="#128263"/>
+
+  <rect x="346" y="222" width="264" height="34" rx="8" fill="#ffffff" stroke="#128263"/>
+  <text x="478" y="243" text-anchor="middle" font-size="11.5" font-weight="700" fill="#128263">LLM answers with fresh evidence</text>
+</svg>
