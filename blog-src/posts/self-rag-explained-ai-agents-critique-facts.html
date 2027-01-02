@@ -1,0 +1,129 @@
+---
+title: Self-RAG Explained: Teaching AI Agents to Critique Facts
+slug: self-rag-explained-ai-agents-critique-facts
+category: python-ai
+description: How Self-RAG teaches AI agents to decide when to retrieve, grade chunk relevance, and check whether generated answers match cited facts.
+dek: Standard RAG retrieves every time and hopes for the best. Here&rsquo;s how Self-RAG uses reflection tokens and LangGraph critique loops to verify facts before answering.
+date: 2027-01-02
+updated: 2027-01-02
+readtime: 6
+image: /assets/blog/self-rag-explained-ai-agents-critique-facts-cover.jpg
+courses: pythonagentic-ai, data-science, professionalpythondeveloper
+related: /pythonagentic-ai/ | Advanced Certificate in Python & Agentic AI | 11-month Advanced program (13 modules, 30+ projects) covering Python, ML, RAG, LangChain, LangGraph, and MCP.
+related: /data-science/ | Advanced Certificate in Data Science & Agentic AI | 11-month Advanced program (14 modules) covering Python, SQL, Power BI, ML, Deep Learning, NLP, and Agentic AI.
+related: /professionalpythondeveloper/ | Professional Python Developer | 4-month (144+ hours) Intermediate track covering OOP, Advanced SQL, FastAPI, RAG AI agents, and MCP across 20+ projects.
+source: arXiv: Self-RAG (Asai et al., 2023) | https://arxiv.org/abs/2310.11511
+source: GitHub: Official Self-RAG Repository (AkariAsai/self-rag) | https://github.com/AkariAsai/self-rag
+source: LangGraph Docs: Build a custom RAG agent with LangGraph | https://docs.langchain.com/oss/python/langgraph/agentic-rag
+source: LangGraph GitHub: Self-RAG Example Notebook | https://github.com/langchain-ai/langgraph/blob/main/examples/rag/langgraph_self_rag.ipynb
+cta_title: Python & Agentic AI Course
+cta_text: 11-month hands-on program in Surat covering Python, SQL, ML, RAG, LangChain, LangGraph, and MCP across 30+ projects.
+cta_link: /pythonagentic-ai/
+---
+<div class="fv-answer" id="answer">
+  <p><strong>Short answer.</strong> <strong>Self-RAG (Self-Reflective Retrieval-Augmented Generation)</strong> trains or prompts an AI agent to critique itself at every step. Instead of fetching documents blindly, the agent decides if retrieval is needed, grades each chunk for relevance, checks whether its draft answer is actually supported by those chunks, and rewrites or regenerates before replying.</p>
+  <p>Forward Deployed Engineers use Self-RAG loops in LangGraph to cut hallucinations in high-stakes business assistants.</p>
+</div>
+
+<p>Students visiting our Citylight, Vesu, and Pal centres in Surat often think retrieval alone stops an AI chatbot from making things up. Picture a billing desk near Ring Road or Citylight asking an internal assistant about export invoice rules and GST credit notes. Even if the vector database returns three relevant PDF pages, a normal RAG model can still blend an old rule from memory into the final reply. Self-RAG closes that gap by checking the draft answer against the source text before sending it to the user.</p>
+
+<figure class="fv-fig">
+  <img src="/assets/blog/self-rag-explained-ai-agents-critique-facts-loop.svg" alt="Self-RAG workflow diagram showing adaptive retrieval decision, relevance grading, answer generation, hallucination support check, and answer usefulness check with retry loops." width="640" height="340" loading="lazy" decoding="async">
+  <figcaption>Self-RAG adds two self-critique gates after generation: factual support against chunks and answer usefulness.</figcaption>
+</figure>
+
+<h2 id="why-self-rag-exists">Why standard RAG still slips on unverified answers</h2>
+<p>In a standard retrieval pipeline, the system runs a fixed sequence: search once, stuff the top chunks into the prompt, and return whatever the model writes. That linear pipeline has two blind spots.</p>
+
+<p>First, it fetches documents even for simple prompts like &ldquo;summarise the steps above,&rdquo; adding noise and latency. Second, once generation starts, nothing verifies that every claim in the answer actually came from the retrieved context.</p>
+
+<p>We explained how ingestion fixes and rerankers improve search quality in <a href="/blog/standard-rag-vs-production-rag-enterprise-search/">Standard RAG vs Production RAG</a>. Yet even clean chunks cannot stop a model from overstating facts unless the workflow checks the generated output itself.</p>
+
+<h2 id="reflection-tokens">How Self-RAG reflection tokens work</h2>
+<p>Self-RAG was introduced by <a href="https://arxiv.org/abs/2310.11511" rel="noopener">Asai et al. (2023)</a> as a framework where one language model learns to retrieve, generate, and critique through special markers called <strong>reflection tokens</strong>. In the <a href="https://github.com/AkariAsai/self-rag" rel="noopener">official Self-RAG repository</a>, these tokens act like built-in checkpoints inside the model&rsquo;s output stream.</p>
+
+<div class="fv-tw">
+  <table>
+    <thead>
+      <tr><th>Reflection stage</th><th>Question the model asks</th><th>Possible outcomes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Retrieve</strong></td><td>Does this prompt need external passages right now?</td><td>Retrieve, or skip retrieval and answer directly</td></tr>
+      <tr><td><strong>ISREL (Relevance)</strong></td><td>Does the fetched passage actually help answer the query?</td><td>Relevant or Irrelevant</td></tr>
+      <tr><td><strong>ISSUP (Support)</strong></td><td>Do the retrieved chunks back up every claim in my draft?</td><td>Fully supported, Partially supported, or No support</td></tr>
+      <tr><td><strong>ISUSE (Utility)</strong></td><td>Is the final response clear and directly useful?</td><td>Graded score from 1 to 5</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="fv-hint">Swipe the table sideways to see everything &rarr;</p>
+
+<p>Because the model scores each candidate segment during decoding, engineers can steer inference toward strict factual grounding. When strict support matters most, segments marked <em>No support</em> are rejected before the user ever sees them.</p>
+
+<figure class="fv-fig">
+  <img src="/assets/blog/self-rag-explained-ai-agents-critique-facts-tokens.svg" alt="Comparison showing Standard RAG sending retrieved chunks straight to output, CRAG grading chunks before generation, and Self-RAG checking both chunk relevance and post-generation factual support." width="640" height="300" loading="lazy" decoding="async">
+  <figcaption>How Standard RAG, CRAG, and Self-RAG differ in where quality checks sit.</figcaption>
+</figure>
+
+<h2 id="self-rag-vs-crag">Self-RAG vs Corrective RAG in LangGraph</h2>
+<p>Students who read our guide on <a href="/blog/corrective-rag-crag-explained/">Corrective RAG (CRAG)</a> often ask how Self-RAG differs in practice. CRAG focuses on the <strong>input side</strong>: it grades retrieved documents, trims noisy sentences, and falls back to web search if local chunks look weak.</p>
+
+<p>Self-RAG goes one step further onto the <strong>output side</strong>. After generating a draft answer, a Self-RAG pipeline runs two extra checks: a hallucination grader that checks grounding against retrieved text, and an answer grader that confirms the reply actually solves the user&rsquo;s question.</p>
+
+<p>In production Python apps, teams rarely fine-tune a custom Llama-2 checkpoint from scratch. Instead, they implement the same logic as a cyclic graph using the <a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" rel="noopener">LangGraph Agentic RAG architecture</a> and the official <a href="https://github.com/langchain-ai/langgraph/blob/main/examples/rag/langgraph_self_rag.ipynb" rel="noopener">LangGraph Self-RAG notebook</a>. Pairing each grader node with <a href="/blog/pydantic-for-ai-engineers-structured-outputs/">Pydantic structured outputs</a> guarantees clean yes-or-no routing edges.</p>
+
+<h2 id="build-self-rag-steps">Five steps to build a Self-RAG loop</h2>
+<p>Follow this sequence when building a self-critiquing RAG workflow in LangGraph.</p>
+<ol class="fv-steps">
+  <li><strong>Decide whether retrieval is needed</strong>Route conversational follow-ups or general reasoning directly to generation, and send fact-heavy queries to the retriever.</li>
+  <li><strong>Grade every retrieved chunk</strong>Score each chunk against the user question and drop irrelevant passages before building the prompt.</li>
+  <li><strong>Rewrite weak queries on empty results</strong>If every chunk fails the relevance check, transform the user question into tighter search keywords and retry retrieval.</li>
+  <li><strong>Verify factual support after generation</strong>Run a structured hallucination check comparing the draft answer line by line against the approved chunks.</li>
+  <li><strong>Check usefulness and cap retries</strong>Verify that the grounded answer actually addresses the question, and enforce a strict retry limit so the graph never loops forever.</li>
+</ol>
+
+<h2 id="where-self-rag-falls-short">Where Self-RAG falls short</h2>
+<p>Self-reflection catches unsupported claims, yet it brings practical costs that Forward Deployed Engineers must manage carefully. Every extra grading call adds token spend and slows down time-to-first-token for the user.</p>
+
+<p>If an organisation stores conflicting PDFs, an automated support check can also bounce between regeneration and query rewriting repeatedly. Setting a clear loop cap of two retries and returning an honest &ldquo;not enough verified information&rdquo; fallback prevents runaway bills. Finally, prompted LLM graders are only as sharp as their rubric, so domain terms and local tax codes still need clear evaluation examples.</p>
+
+<h2 id="learn-self-rag-in-surat">Learning Python and Agentic AI in Surat</h2>
+<p>At Future Vision Computer Institute across Citylight, Vesu, and Pal (teaching in Surat since 2006), students move step by step from core Python to production agent graphs. Learners strengthening backend engineering start with our 4-month (144+ hours) Intermediate <a href="/professionalpythondeveloper/">Professional Python Developer</a> course, covering OOP, Advanced SQL, FastAPI, RAG AI agents, and MCP across 20+ projects.</p>
+
+<p>For full-stack AI agent design, join our 11-month Advanced <a href="/pythonagentic-ai/">Certificate in Python &amp; Agentic AI</a>. Across 13 modules and 30+ projects, it covers Python, SQL, Machine Learning, Deep Learning, LLMs, RAG, LangChain, LangGraph, and MCP.</p>
+
+<p>Students who also want strong analytics and modelling foundations can choose our 11-month Advanced <a href="/data-science/">Certificate in Data Science &amp; Agentic AI</a>, spanning 14 modules across Python, SQL, Power BI, statistics, NLP, and Agentic AI.</p>
+
+<div class="fv-callout">
+  <p><strong>Ready to build self-checking RAG agents with Python and LangGraph?</strong> Explore the 13-module syllabus of our 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a>.</p>
+  <a class="fv-go" href="/pythonagentic-ai/">View course &rarr;</a>
+</div>
+
+<div class="fv-cta">
+  <h3>Not sure which Python or AI track fits your goals?</h3>
+  <p>Message our counsellors on WhatsApp to compare batch timings and project tracks across our Citylight, Vesu, and Pal centres.</p>
+  <a class="fv-btn" href="https://wa.me/919825771678">Talk to a counsellor on WhatsApp</a>
+</div>
+
+<h2 id="faq">Self-RAG: frequently asked questions</h2>
+<div class="fv-faq">
+  <div>
+    <h3>What is Self-RAG in simple terms?</h3>
+    <p>Self-RAG stands for Self-Reflective Retrieval-Augmented Generation. It is an AI workflow where the model checks whether it needs external documents, filters out weak chunks, and critiques its own draft answer to confirm every claim is backed by retrieved facts.</p>
+  </div>
+  <div>
+    <h3>How does Self-RAG differ from Corrective RAG (CRAG)?</h3>
+    <p>CRAG evaluates retrieved chunks before generation and falls back to web search when local documents fail. Self-RAG evaluates both retrieved chunks and the generated answer itself, checking factual support and usefulness before showing the final reply.</p>
+  </div>
+  <div>
+    <h3>Do I need to train a custom model to use Self-RAG?</h3>
+    <p>No. While the original research paper fine-tuned models with special reflection tokens, developers commonly build Self-RAG in LangGraph using standard LLMs, structured grading prompts, and conditional edges.</p>
+  </div>
+  <div>
+    <h3>What is the biggest risk when deploying Self-RAG in production?</h3>
+    <p>Latency and infinite retry loops are the main risks because grading chunks and checking hallucinations require extra LLM calls. Engineers prevent runaway loops by capping query rewrites and regeneration retries in the graph state.</p>
+  </div>
+  <div>
+    <h3>Which Future Vision course in Surat covers LangGraph and Self-RAG?</h3>
+    <p>Our 11-month <a href="/pythonagentic-ai/">Advanced Certificate in Python &amp; Agentic AI</a> teaches Python, RAG pipelines, LangChain, LangGraph, and multi-agent systems across 30+ practical projects at our Citylight, Vesu, and Pal centres.</p>
+  </div>
+</div>

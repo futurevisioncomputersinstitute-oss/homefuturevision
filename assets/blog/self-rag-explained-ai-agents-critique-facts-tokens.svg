@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="Sora, 'Segoe UI', Arial, sans-serif">
+  <title>Standard RAG vs CRAG vs Self-RAG Quality Gates</title>
+  <desc>Three-row comparison showing Standard RAG has no checks, CRAG checks retrieved chunks and runs fallback search, and Self-RAG checks retrieval need, chunk relevance, factual support, and answer utility.</desc>
+
+  <rect width="640" height="300" rx="14" fill="#f8fafc"/>
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#0f172a">Where Each RAG Architecture Checks Quality</text>
+
+  <!-- Column headers -->
+  <text x="24" y="64" font-size="11" font-weight="700" fill="#475569">APPROACH</text>
+  <text x="172" y="64" font-size="11" font-weight="700" fill="#475569">RETRIEVE</text>
+  <text x="300" y="64" font-size="11" font-weight="700" fill="#475569">INPUT GATE</text>
+  <text x="436" y="64" font-size="11" font-weight="700" fill="#475569">OUTPUT CRITIQUE</text>
+
+  <!-- Row 1: Standard RAG -->
+  <rect x="24" y="78" width="592" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="111" font-size="13" font-weight="700" fill="#334155">Standard RAG</text>
+  <rect x="166" y="91" width="110" height="32" rx="7" fill="#e8f0fa"/>
+  <text x="221" y="111" font-size="11" font-weight="600" text-anchor="middle" fill="#2a5fa0">Always fetches</text>
+  <rect x="294" y="91" width="118" height="32" rx="7" fill="#f1f5f9"/>
+  <text x="353" y="111" font-size="11" text-anchor="middle" fill="#64748b">None</text>
+  <rect x="430" y="91" width="170" height="32" rx="7" fill="#f1f5f9"/>
+  <text x="515" y="111" font-size="11" text-anchor="middle" fill="#64748b">None (blind output)</text>
+
+  <!-- Row 2: Corrective RAG (CRAG) -->
+  <rect x="24" y="148" width="592" height="58" rx="10" fill="#ffffff" stroke="#2a5fa0" stroke-width="1.3"/>
+  <text x="40" y="181" font-size="13" font-weight="700" fill="#1e3a5f">Corrective RAG</text>
+  <rect x="166" y="161" width="110" height="32" rx="7" fill="#e8f0fa"/>
+  <text x="221" y="181" font-size="11" font-weight="600" text-anchor="middle" fill="#2a5fa0">Always fetches</text>
+  <rect x="294" y="161" width="118" height="32" rx="7" fill="#fdf3d4"/>
+  <text x="353" y="181" font-size="11" font-weight="600" text-anchor="middle" fill="#78350f">Grades &amp; web</text>
+  <rect x="430" y="161" width="170" height="32" rx="7" fill="#f1f5f9"/>
+  <text x="515" y="181" font-size="11" text-anchor="middle" fill="#64748b">No post-check</text>
+
+  <!-- Row 3: Self-RAG -->
+  <rect x="24" y="218" width="592" height="62" rx="10" fill="#e3f4ec" stroke="#128263" stroke-width="1.6"/>
+  <text x="40" y="253" font-size="13" font-weight="700" fill="#0d5c46">Self-RAG</text>
+  <rect x="166" y="233" width="110" height="32" rx="7" fill="#ffffff" stroke="#128263" stroke-width="1"/>
+  <text x="221" y="253" font-size="11" font-weight="600" text-anchor="middle" fill="#128263">On demand</text>
+  <rect x="294" y="233" width="118" height="32" rx="7" fill="#ffffff" stroke="#128263" stroke-width="1"/>
+  <text x="353" y="253" font-size="11" font-weight="600" text-anchor="middle" fill="#128263">Relevance check</text>
+  <rect x="430" y="233" width="170" height="32" rx="7" fill="#128263"/>
+  <text x="515" y="253" font-size="11" font-weight="700" text-anchor="middle" fill="#ffffff">Support + Utility check</text>
+</svg>
